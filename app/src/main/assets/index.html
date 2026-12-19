@@ -42,25 +42,56 @@
     .app-page[hidden] { display:none !important; }
     @media (max-width:420px) { .page-nav-inner { gap:4px; padding:5px; } .page-nav-btn { min-height:54px; font-size:10px; } .page-heading h2 { font-size:21px; } }
 
+    /* MY CAR PRO: cinematic car hero background */
+    header.bg-gradient-to-l.from-slate-900.via-slate-900.to-slate-800 {
+      background-image: linear-gradient(90deg, rgba(4,5,7,.82), rgba(4,5,7,.48)), url('./car-background.png') !important;
+      background-size: cover !important;
+      background-position: center 59% !important;
+      background-repeat: no-repeat !important;
+      border-color: #9b762f !important;
+      min-height: 235px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.24);
+    }
+    @media (max-width: 640px) {
+      header.bg-gradient-to-l.from-slate-900.via-slate-900.to-slate-800 {
+        min-height: 260px;
+        background-position: center 58% !important;
+      }
+    }
+
     .brand-car-icon { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; margin-inline-end:10px; border-radius:15px; background:#fff; color:#020617; font-size:27px; vertical-align:middle; filter:grayscale(1); }
     .brand-title { display:inline-block; vertical-align:middle; }
 
-    :root { --my-gold:#d6ad55; --my-gold-light:#f4d98d; }
-    body { background:#090a0c !important; color:#f5f1e8 !important; }
-    .page-nav-inner { grid-template-columns:repeat(4,minmax(0,1fr)); background:rgba(13,14,16,.96)!important; border-color:#66532d!important; }
-    .page-nav-btn { color:#c8b98f; }
+    :root { --my-gold:#b88a32; --my-gold-light:#e3c477; }
+    body { background:#f4f5f7 !important; color:#18202b !important; }
+    .page-nav-inner { grid-template-columns:repeat(4,minmax(0,1fr)); background:rgba(255,255,255,.96)!important; border-color:#d9dee6!important; }
+    .page-nav-btn { color:#596579; }
     .page-nav-btn.active { background:linear-gradient(135deg,#8b6a2c,#d6ad55)!important; color:#111!important; }
-    .page-heading h2 { color:#f4d98d!important; }
-    .page-eyebrow { color:#d6ad55!important; }
-    .mycar-extra-card { background:linear-gradient(145deg,#171719,#0e0e10); border:1px solid #5b4927; border-radius:18px; padding:16px; color:#f7f0df; }
-    .mycar-extra-card input,.mycar-extra-card select { color:#111; }
+    .page-heading h2 { color:#72531d!important; }
+    .page-eyebrow { color:#9a7025!important; }
+    .mycar-extra-card { background:linear-gradient(145deg,#fff,#f4f5f7); border:1px solid #e1d4b8; border-radius:18px; padding:16px; color:#202938; box-shadow:0 5px 18px rgba(15,23,42,.05); }
+    .mycar-extra-card input,.mycar-extra-card select { color:#172033; background:#fff; border:1px solid #d8dee8; }
     .mycar-gold-btn { background:linear-gradient(135deg,#8b6a2c,#e3c477); color:#17130b; font-weight:900; border-radius:12px; padding:10px 14px; }
-    .mycar-muted { color:#c2b99f; }
-    .mycar-footer { text-align:center; color:#d6ad55; border-top:1px solid #66532d; padding:16px 8px 8px; margin-top:24px; font-weight:800; letter-spacing:.2px; }
-    .app-page { color:#f4f0e6; }
-    .app-page .bg-white,.app-page .bg-slate-50 { background:#171719!important; }
-    .app-page .text-slate-900,.app-page .text-slate-800 { color:#f4f0e6!important; }
-    .app-page .border-slate-200,.app-page .border-slate-300 { border-color:#514326!important; }
+    .mycar-muted { color:#596579; }
+    .mycar-footer { text-align:center; color:#8b6728; border-top:1px solid #d8c69e; padding:16px 8px 8px; margin-top:24px; font-weight:800; letter-spacing:.2px; }
+    .app-page { color:#202938; }
+    .app-page .bg-white,.app-page .bg-slate-50 { background:#fff!important; }
+    .app-page .text-slate-900,.app-page .text-slate-800 { color:#202938!important; }
+    .app-page .border-slate-200,.app-page .border-slate-300 { border-color:#dce1e8!important; }
+    .dark body { background:#090a0c!important; color:#f5f1e8!important; }
+    .dark .page-nav-inner { background:rgba(13,14,16,.96)!important; border-color:#66532d!important; }
+    .dark .page-nav-btn { color:#c8b98f; }
+    .dark .page-nav-btn.active { background:linear-gradient(135deg,#8b6a2c,#d6ad55)!important; color:#111!important; }
+    .dark .page-heading h2 { color:#f4d98d!important; }
+    .dark .page-eyebrow { color:#d6ad55!important; }
+    .dark .mycar-extra-card { background:linear-gradient(145deg,#171719,#0e0e10); border-color:#5b4927; color:#f7f0df; }
+    .dark .mycar-extra-card input,.dark .mycar-extra-card select { color:#111; }
+    .dark .mycar-muted { color:#c2b99f; }
+    .dark .mycar-footer { color:#d6ad55; border-color:#66532d; }
+    .dark .app-page { color:#f4f0e6; }
+    .dark .app-page .bg-white,.dark .app-page .bg-slate-50 { background:#171719!important; }
+    .dark .app-page .text-slate-900,.dark .app-page .text-slate-800 { color:#f4f0e6!important; }
+    .dark .app-page .border-slate-200,.dark .app-page .border-slate-300 { border-color:#514326!important; }
     @media(max-width:520px){ .page-nav-inner{grid-template-columns:repeat(4,minmax(0,1fr));} }
 
 </style>
@@ -97,12 +128,13 @@
 <div class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
 <!-- Header & Dark Mode Toggle -->
 <header class="bg-gradient-to-l from-slate-900 via-slate-900 to-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 text-white rounded-2xl shadow-sm border border-slate-800 p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-<div class="space-y-2">
-<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">
-          إدارة متكاملة لتشغيل وصيانة السيارة
-        </div>
-<span aria-hidden="true" class="brand-car-icon">🚘</span><h1 class="text-2xl sm:text-3xl font-extrabold brand-title" dir="ltr">My Car</h1>
-<p class="text-sm text-slate-300">الوقود، الزيوت، السيور والفرامل، الإطارات والبطارية، قطع الغيار، التراخيص والتأمين، والتنبيهات الذكية</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+  <div class="brand-car-icon" aria-hidden="true" style="width:76px;height:58px;background:linear-gradient(145deg,#f8e6b5,#b88a32);border:1px solid #f4d98d;box-shadow:0 8px 24px #0005;">
+    <svg viewBox="0 0 120 78" width="70" height="48" role="img" aria-label="سيارة من الأمام"><path d="M20 47 27 27Q30 19 40 17L80 17Q90 19 94 27L101 47 108 53 108 64 12 64 12 53Z" fill="#101318" stroke="#e3c477" stroke-width="3"/><path d="M37 23Q40 20 46 20H74Q81 20 84 23L91 42H29Z" fill="#26313d" stroke="#d6ad55" stroke-width="2"/><path d="M17 48 34 45 29 54 15 56Z M103 48 86 45 91 54 105 56Z" fill="#fff2b5" stroke="#e3c477" stroke-width="2"/><path d="M42 54H78" stroke="#d6ad55" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="63" r="6" fill="#07090c" stroke="#d6ad55" stroke-width="2"/><circle cx="91" cy="63" r="6" fill="#07090c" stroke="#d6ad55" stroke-width="2"/></svg>
+  </div>
+  <h1 class="text-3xl sm:text-4xl font-black brand-title" dir="ltr" style="letter-spacing:1px;color:#f4d98d;text-shadow:0 3px 16px #0008">My Car PRO</h1>
+</div>
 <!-- Car Selector Bar -->
 <div class="no-print flex flex-wrap items-center gap-2 pt-1">
 <label class="text-xs font-bold text-slate-300" for="carSelect">السيارة:</label>
@@ -488,7 +520,7 @@
  <div class="page-heading"><div><p class="page-eyebrow">MY CAR / DRIVE</p><h2>مساعد القيادة</h2><p>عداد سرعة GPS وفتح الملاحة والتنبيهات المحلية.</p></div></div>
  <section class="mycar-extra-card text-center space-y-4"><div class="mycar-muted font-bold">سرعتك الحالية</div><div class="text-6xl font-black" style="color:#e3c477"><span id="gpsSpeed">--</span></div><div class="mycar-muted">كم / ساعة</div><div id="gpsStatus" class="text-sm mycar-muted">اضغط بدء تحديد الموقع واسمح بإذن الموقع.</div><div class="flex flex-wrap justify-center gap-2"><button id="gpsStart" class="mycar-gold-btn">▶ بدء GPS</button><button id="gpsStop" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">إيقاف</button></div></section>
  <section class="mycar-extra-card space-y-3"><h3 class="font-extrabold text-lg" style="color:#e3c477">الملاحة</h3><p class="mycar-muted text-sm">اكتب وجهتك لفتح الاتجاهات عبر خرائط Google.</p><input id="destinationInput" class="w-full rounded-xl p-3" placeholder="مثال: مطار القاهرة الدولي"/><button id="openNavigation" class="mycar-gold-btn w-full">افتح الاتجاهات</button></section>
- <section class="mycar-extra-card space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-extrabold text-lg" style="color:#e3c477">رادارات مصر</h3><span id="radarCount" class="text-xs mycar-muted">56 سجلًا</span></div><p class="text-xs mycar-muted">قاعدة معلومات مجمعة من تقارير منشورة. المواقع الوصفية ليست إحداثيات مؤكدة، لذلك لا تُستخدم وحدها لتشغيل إنذار اقتراب.</p><input id="radarSearch" class="w-full rounded-xl p-3" placeholder="ابحث باسم الطريق أو المحافظة..." autocomplete="off"/><div class="flex flex-wrap gap-2"><button type="button" id="radarAll" class="mycar-gold-btn">الكل</button><button type="button" id="radarCoverage" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">طرق المنظومة</button><button type="button" id="radarReported" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">مواقع منشورة</button></div><div id="radarResults" class="space-y-2" aria-live="polite"></div><div class="rounded-xl p-3 text-xs" style="background:#24221c;color:#e8d9b5"><b style="color:#e3c477">حالة الإنذار التلقائي:</b><p class="mt-1">غير مفعّل حاليًا؛ لا يحتوي الملف على إحداثيات GPS مؤكدة لنقاط الرادارات. ستظهر تفاصيل المواقع ويمكن فتحها في خرائط Google، لكن لن يصدر التطبيق إنذار اقتراب كاذب.</p></div><p class="text-[11px] mycar-muted">المصادر وتواريخ النشر محفوظة مع كل سجل. التزم دائمًا بالسرعة المحددة واللوحات المرورية.</p></section>
+ <section class="mycar-extra-card space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-extrabold text-lg" style="color:#e3c477">رادارات مصر</h3><span id="radarCount" class="text-xs mycar-muted">56 سجلًا</span></div><p class="text-xs mycar-muted">قاعدة معلومات مجمعة من تقارير منشورة. المواقع الوصفية ليست إحداثيات مؤكدة، لذلك لا تُستخدم وحدها لتشغيل إنذار اقتراب.</p><input id="radarSearch" class="w-full rounded-xl p-3" placeholder="ابحث باسم الطريق أو المحافظة..." autocomplete="off"/><div class="flex flex-wrap gap-2"><button type="button" id="radarAll" class="mycar-gold-btn">الكل</button><button type="button" id="radarCoverage" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">طرق المنظومة</button><button type="button" id="radarReported" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">مواقع منشورة</button></div><div id="radarResults" class="space-y-2" aria-live="polite"></div><div class="rounded-xl p-3 text-xs" style="background:#24221c;color:#e8d9b5"><b style="color:#e3c477">حالة الإنذار التلقائي:</b><p class="mt-1">تنبيه الاقتراب على بُعد 300 متر يحتاج إحداثيات GPS مؤكدة لكل رادار. السجلات الحالية وصفية ولا تحتوي إحداثيات مؤكدة، لذلك لن يصدر صفيرًا وهميًا. عند إضافة نقاط موثقة يمكن تشغيل التنبيه الصوتي تلقائيًا.</p></div><p class="text-[11px] mycar-muted">المصادر وتواريخ النشر محفوظة مع كل سجل. التزم دائمًا بالسرعة المحددة واللوحات المرورية.</p></section>
 </main>
 <main aria-label="الطوارئ" class="app-page space-y-5" data-app-page="emergency" hidden>
  <div class="page-heading"><div><p class="page-eyebrow">MY CAR / SOS</p><h2>جهات اتصال الطوارئ</h2><p>أضف أكثر من رقم واتصل به مباشرة.</p></div></div>
@@ -1352,18 +1384,14 @@
 
     themeToggleBtn.addEventListener('click', () => {
       isDarkMode = !isDarkMode;
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light');
-      } catch (e) {}
-      
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    renderAll();
+      try { localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light'); } catch (e) {}
+      applyTheme();
+      renderAll();
     });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
 
     quickPresetsContainer.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-preset]');
@@ -1639,8 +1667,29 @@ backupJsonBtn.addEventListener('click', () => {
     });
     let gpsWatch = null;
     let speedAlarmActive = false;
+    let speedAlarmTimer = null;
     let speedAudioContext = null;
-    function speedBeep(){ try { const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; speedAudioContext=speedAudioContext||new AC(); if(speedAudioContext.state==='suspended') speedAudioContext.resume(); const osc=speedAudioContext.createOscillator(); const gain=speedAudioContext.createGain(); osc.type='square'; osc.frequency.value=1050; gain.gain.value=0.12; osc.connect(gain); gain.connect(speedAudioContext.destination); osc.start(); osc.stop(speedAudioContext.currentTime+0.22); } catch(e){} }
+    const SPEED_LIMIT_KMH = 60;
+    function speedBeep(){
+      try {
+        const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+        speedAudioContext=speedAudioContext||new AC();
+        if(speedAudioContext.state==='suspended') speedAudioContext.resume();
+        const osc=speedAudioContext.createOscillator(); const gain=speedAudioContext.createGain();
+        osc.type='square'; osc.frequency.value=1050; gain.gain.value=0.12;
+        osc.connect(gain); gain.connect(speedAudioContext.destination);
+        osc.start(); osc.stop(speedAudioContext.currentTime+0.24);
+      } catch(e){}
+    }
+    function stopSpeedAlarm(){
+      speedAlarmActive=false;
+      if(speedAlarmTimer!==null){ clearInterval(speedAlarmTimer); speedAlarmTimer=null; }
+    }
+    function startSpeedAlarm(){
+      if(speedAlarmActive)return;
+      speedAlarmActive=true; speedBeep();
+      speedAlarmTimer=setInterval(()=>{ if(speedAlarmActive) speedBeep(); },1200);
+    }
     // Radar directory: descriptive records only; no fabricated GPS coordinates.
     const radarRecords = [{"area":"القاهرة الكبرى/القليوبية","place":"الدائري الأوسطي","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة لرصد السرعة ومخالفات سير النقل.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"عدة محافظات","place":"الدائري الإقليمي","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"الجيزة","place":"محور 26 يوليو","kind":"تغطية منظومة رادارات","details":"إدراج المحور ضمن تغطية المنظومة الحديثة.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"القاهرة/الإسماعيلية/بورسعيد","place":"طريق القاهرة – الإسماعيلية / بورسعيد","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"القاهرة/السويس","place":"طريق القاهرة – السويس الصحراوي","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"القليوبية","place":"طريق شبرا – بنها الحر","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"القاهرة/القليوبية/الشرقية/الدلتا","place":"طريق القاهرة – الإسكندرية الزراعي","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"القاهرة/الجيزة/البحيرة/الإسكندرية","place":"طريق القاهرة – الإسكندرية الصحراوي","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة؛ تقرير صحفي آخر ذكر وجود 16 رادارًا ثابتًا على قطاعات منه دون نشر إحداثياتها.","date":"11-12-2026 / 10-06-2026","verification":"تغطية طريق مؤكدة صحفيًا؛ العدد وارد بتقرير صحفي","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"البحيرة/مطروح","place":"طريق وادي النطرون – العلمين","kind":"تغطية منظومة رادارات","details":"إدراج الطريق ضمن تغطية المنظومة الحديثة.","date":"11-12-2026","verification":"إعلان منسوب لوزارة الداخلية عبر الصحافة","source":"https://www.cairo24.com/2545117","precise":false},{"area":"مطروح/الساحل الشمالي","place":"محور روض الفرج – الضبعة","kind":"إضافة حديثة للمنظومة","details":"أُعلن عن إضافته إلى منظومة الرادارات.","date":"18-12-2026","verification":"إعلان منسوب لوزارة الداخلية ونقلته بوابة الأهرام واليوم السابع","source":"https://gate.ahram.org.eg/News/6035334.aspx","precise":false},{"area":"الشرقية","place":"طريق بلبيس الصحراوي","kind":"إضافة حديثة للمنظومة","details":"أُعلن عن إضافته إلى منظومة الرادارات.","date":"18-12-2026","verification":"إعلان منسوب لوزارة الداخلية ونقلته بوابة الأهرام واليوم السابع","source":"https://gate.ahram.org.eg/News/6035334.aspx","precise":false},{"area":"الإسكندرية/مطروح","place":"الطريق الساحلي (الإسكندرية – مطروح)","kind":"إضافة حديثة للمنظومة","details":"أُعلن عن إضافته إلى منظومة الرادارات.","date":"18-12-2026","verification":"إعلان منسوب لوزارة الداخلية ونقلته بوابة الأهرام واليوم السابع","source":"https://gate.ahram.org.eg/News/6035334.aspx","precise":false},{"area":"القاهرة/السويس","place":"طريق السخنة","kind":"إضافة حديثة للمنظومة","details":"أُعلن عن إضافته إلى منظومة الرادارات.","date":"18-12-2026","verification":"إعلان منسوب لوزارة الداخلية ونقلته بوابة الأهرام واليوم السابع","source":"https://gate.ahram.org.eg/News/6035334.aspx","precise":false},{"area":"القاهرة","place":"طريق الدائري","kind":"رادارات مذكورة على الطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة","place":"طريق المطار","kind":"رادارات مذكورة على الطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة","place":"طريق صلاح سالم","kind":"رادارات مذكورة على الطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة","place":"طريق السويس","kind":"رادارات مذكورة على الطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة","place":"طريق الأوتوستراد","kind":"رادارات مذكورة على الطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة الجديدة","place":"محور محمد نجيب – التجمع الخامس","kind":"رادارات مذكورة بالمحور","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة الجديدة","place":"طريق التسعين الشمالي","kind":"رادارات مذكورة بالطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة الجديدة","place":"طريق التسعين الجنوبي","kind":"رادارات مذكورة بالطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"مدينة نصر","place":"محور الشهيد","kind":"رادارات مذكورة بالمحور","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"مدينة نصر","place":"محور شينزو آبي","kind":"رادارات مذكورة بالمحور","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"المقطم","place":"ميدان النافورة","kind":"رادار مذكور بالميدان","details":"نقطة وصفية وليست إحداثيات مؤكدة.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة الجديدة","place":"كوبري تاج سلطان","kind":"رادار مذكور بالكوبري","details":"نقطة وصفية وليست إحداثيات مؤكدة.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"مصر الجديدة","place":"محور المليون شجرة","kind":"رادارات مذكورة بالمحور","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"مصر الجديدة","place":"محور جوزيف تيتو","kind":"رادارات مذكورة بالمحور","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"مصر الجديدة","place":"كوبري النزهة","kind":"رادار مذكور بالكوبري","details":"نقطة وصفية وليست إحداثيات مؤكدة.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"الجيزة","place":"ميدان الجيزة","kind":"رادار مذكور بالميدان","details":"نقطة وصفية وليست إحداثيات مؤكدة.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"الجيزة","place":"محور صفط اللبن","kind":"رادارات مذكورة بالمحور","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"الجيزة","place":"كوبري أكتوبر","kind":"رادار مذكور بالكوبري","details":"نقطة وصفية وليست إحداثيات مؤكدة.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"الجيزة","place":"محور 26 يوليو","kind":"رادارات مذكورة بالمحور","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"الجيزة","place":"طريق الإسكندرية الصحراوي","kind":"رادارات مذكورة بالطريق","details":"يوجد أيضًا ضمن منظومة الطرق الحديثة المعلنة.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"6 أكتوبر","place":"طريق الواحات","kind":"رادار مذكور بالطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"حدائق الأهرام","place":"طريق الفيوم","kind":"رادار مذكور بالطريق","details":"موضع دقيق/إحداثيات غير منشورة في المصدر.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"المهندسين","place":"ميدان مصطفى محمود","kind":"رادار مذكور بالميدان","details":"نقطة وصفية وليست إحداثيات مؤكدة.","date":"23-04-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.egypttelegraph.com/article/237751/","precise":false},{"area":"القاهرة/الإسكندرية","place":"تقاطع طريق الإسكندرية الصحراوي مع محور حازم حسن","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي؛ لا توجد إحداثيات GPS بالمصدر.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"القاهرة/الإسكندرية","place":"أول كوبري مشاة بالقرب من البوابات","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"لم يحدد المصدر اسم البوابة أو إحداثياتها.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"القاهرة/الإسكندرية","place":"أول كوبري يوتيرن بالطريق","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف نسبي على الطريق؛ يحتاج تحقق ميداني.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"البحيرة","place":"كوبري أبو المطامير","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي؛ لا توجد إحداثيات GPS بالمصدر.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"منطقة الرست","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف منطقة عام؛ يحتاج تحديد جغرافي.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"الكوبري بالقرب من بوابة السجن","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"اسم السجن/البوابة غير محدد بدقة.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"كوبري تورنيدو – منطقة الحزام","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي يحتاج تحقق ميداني.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"أبو غالب أسفل الإقليمي","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي يحتاج تحديد إحداثيات.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"تقاطع محور روض الفرج","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي؛ لا توجد إحداثيات GPS بالمصدر.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"وادي النطرون","place":"بالقرب من سجن وادي النطرون","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف نسبي؛ يحتاج تحديد ميداني.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"كوبري توشيبا","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي يحتاج تحقق ميداني.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"6 أكتوبر","place":"كوبري مدخل مدينة 6 أكتوبر","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي؛ لا توجد إحداثيات GPS بالمصدر.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"كوبري يوتيرن أمام البحيرة","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف نسبي يحتاج تحديد الاتجاه/الإحداثيات.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"مدينة السادات","place":"كوبري مشاة أمام مدينة السادات","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي؛ لا توجد إحداثيات GPS بالمصدر.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الإسكندرية الصحراوي","place":"تقاطع الطريق مع الطريق الإقليمي","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"وصف صحفي يحتاج تحقق ميداني.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"الإسكندرية","place":"مدخل الإسكندرية","kind":"رادار ثابت – موقع منشور تفصيليًا","details":"مدخل المدينة غير محدد بإحداثيات.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الجلالة","place":"قطاعات الطريق من نهاية طريق القطامية حتى الزعفرانة","kind":"رادارات متحركة","details":"تقرير يونيو 2026 ذكر حملات رادار متحركة يوميًا؛ لا يحدد نقاطًا ثابتة.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"طريق الجلالة/رأس غارب","place":"بالقرب من أول محطة وقود","kind":"رادار متحرك – موقع عام مذكور","details":"موقع تقريبي في تقرير صحفي، غير صالح كإحداثية.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"رأس غارب","place":"شركة البترول بالقرب من رأس غارب","kind":"رادار متحرك – موقع عام مذكور","details":"موقع تقريبي في تقرير صحفي، غير صالح كإحداثية.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false},{"area":"جبل الزيت","place":"بالقرب من كارتة الأحياء","kind":"رادار متحرك – موقع عام مذكور","details":"موقع تقريبي في تقرير صحفي، غير صالح كإحداثية.","date":"10-06-2026","verification":"وصف منشور دون إحداثيات GPS مؤكدة","source":"https://www.youm7.com/story/2026/6/10/7393197","precise":false}];
     let radarFilter = 'all';
@@ -1681,19 +1730,33 @@ backupJsonBtn.addEventListener('click', () => {
       gpsStatus.textContent = 'جارٍ تحديد الموقع...';
       if(window.MyCarNative) MyCarNative.keepScreenOn(true);
       if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch);
+      // Initialize/resume audio from the user's tap (required by iOS Safari).
+      try { const AC=window.AudioContext||window.webkitAudioContext; if(AC){ speedAudioContext=speedAudioContext||new AC(); if(speedAudioContext.state==='suspended') speedAudioContext.resume(); } } catch(e){}
       gpsWatch = navigator.geolocation.watchPosition(pos => {
         const speed = pos.coords.speed;
-        const speedKmh = speed == null ? 0 : Math.max(0, speed * 3.6);
-        document.getElementById('gpsSpeed').textContent = speedKmh.toFixed(0);
-        if(speedKmh > 60 && !speedAlarmActive){ speedAlarmActive=true; speedBeep(); gpsStatus.textContent='⚠️ تنبيه: السرعة تجاوزت 60 كم/س'; } else if(speedKmh <= 60) { speedAlarmActive=false; }
-        gpsStatus.textContent = 'GPS يعمل — دقة تقريبية ' + Math.round(pos.coords.accuracy) + ' متر';
-      }, err => { gpsStatus.textContent = 'تعذر تحديد الموقع: ' + err.message; }, {enableHighAccuracy:true, maximumAge:1000, timeout:15000});
+        const accuracy = Number(pos.coords.accuracy || 9999);
+        const speedKmh = speed == null ? null : Math.max(0, speed * 3.6);
+        const speedEl=document.getElementById('gpsSpeed');
+        if(speedKmh===null || accuracy>50){
+          speedEl.textContent='--'; speedEl.style.color='#e3c477'; stopSpeedAlarm();
+          gpsStatus.textContent='GPS يعمل — في انتظار قراءة سرعة دقيقة (دقة الموقع ' + Math.round(accuracy) + ' متر)';
+          return;
+        }
+        speedEl.textContent = speedKmh.toFixed(0);
+        if(speedKmh > SPEED_LIMIT_KMH){
+          speedEl.style.color='#ef4444'; startSpeedAlarm();
+          gpsStatus.textContent='⚠️ تجاوزت الحد المحدد ('+SPEED_LIMIT_KMH+' كم/س) — خفّف السرعة بأمان';
+        } else {
+          speedEl.style.color='#e3c477'; stopSpeedAlarm();
+          gpsStatus.textContent='GPS يعمل — حد التنبيه '+SPEED_LIMIT_KMH+' كم/س — دقة '+Math.round(accuracy)+' متر';
+        }
+      }, err => { stopSpeedAlarm(); gpsStatus.textContent = 'تعذر تحديد الموقع: ' + err.message; }, {enableHighAccuracy:true, maximumAge:1000, timeout:15000});
     });
-    document.getElementById('gpsStop').addEventListener('click', () => { if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch=null; speedAlarmActive=false; if(window.MyCarNative) MyCarNative.keepScreenOn(false); gpsStatus.textContent='تم إيقاف GPS'; });
+    document.getElementById('gpsStop').addEventListener('click', () => { if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch=null; stopSpeedAlarm(); document.getElementById('gpsSpeed').style.color='#e3c477'; if(window.MyCarNative) MyCarNative.keepScreenOn(false); gpsStatus.textContent='تم إيقاف GPS'; });
     document.getElementById('openNavigation').addEventListener('click', () => {
       const dest=document.getElementById('destinationInput').value.trim(); if(!dest){showToast('اكتب وجهتك أولاً');return;}
       if(window.MyCarNative) MyCarNative.keepScreenOn(true);
-      window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=driving','_blank');
+      const mapsUrl='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=driving'; const mapsTab=window.open(mapsUrl,'_blank','noopener'); if(!mapsTab) window.location.href=mapsUrl;
     });
     const contactsKey='mycar_emergency_contacts_v1';
     const getContacts=()=>{try{return JSON.parse(localStorage.getItem(contactsKey)||'[]')}catch{return []}};
@@ -1701,7 +1764,7 @@ backupJsonBtn.addEventListener('click', () => {
     document.getElementById('saveEmergency').addEventListener('click',()=>{const name=document.getElementById('emergencyName').value.trim(),phone=document.getElementById('emergencyPhone').value.trim();if(!name||!phone){showToast('اكتب الاسم والرقم');return;}const a=getContacts();a.push({name,phone});localStorage.setItem(contactsKey,JSON.stringify(a));document.getElementById('emergencyName').value='';document.getElementById('emergencyPhone').value='';drawContacts();});
     document.getElementById('emergencyList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;if(!window.confirm('هل أنت متأكد من حذف جهة الاتصال؟'))return;const a=getContacts();a.splice(Number(b.dataset.remove),1);localStorage.setItem(contactsKey,JSON.stringify(a));drawContacts();}); drawContacts();
     const dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('MyCarLocalDocs',1);req.onupgradeneeded=()=>req.result.createObjectStore('docs',{keyPath:'id',autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
-    async function renderDocs(){const db=await dbPromise;const tx=db.transaction('docs','readonly');const req=tx.objectStore('docs').getAll();req.onsuccess=()=>{const box=document.getElementById('documentList');box.innerHTML='';req.result.forEach(d=>{const el=document.createElement('div');el.className='rounded-xl p-3 flex justify-between items-center gap-2';el.style.background='#24221c';const info=document.createElement('span');info.textContent=d.title+' — '+d.name;const a=document.createElement('button');a.className='mycar-gold-btn';a.textContent='فتح';a.addEventListener('click',async()=>{try{if(!window.MyCarNative||!MyCarNative.openDocument){const u=URL.createObjectURL(d.blob);window.open(u,'_blank');return;}const bytes=new Uint8Array(await d.blob.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);MyCarNative.openDocument(btoa(binary),d.type||'application/octet-stream',d.name);}catch(err){showToast('تعذر فتح المستند');}});el.append(info,a);box.appendChild(el);});};}
+    async function renderDocs(){const db=await dbPromise;const tx=db.transaction('docs','readonly');const req=tx.objectStore('docs').getAll();req.onsuccess=()=>{const box=document.getElementById('documentList');box.innerHTML='';req.result.forEach(d=>{const el=document.createElement('div');el.className='rounded-xl p-3 flex flex-wrap justify-between items-center gap-2';el.style.background='#24221c';const info=document.createElement('span');info.className='min-w-0 flex-1 break-words';info.textContent=d.title+' — '+d.name;const actions=document.createElement('div');actions.className='flex items-center gap-2';const a=document.createElement('button');a.className='mycar-gold-btn';a.textContent='فتح';a.addEventListener('click',async()=>{try{if(!window.MyCarNative||!MyCarNative.openDocument){const u=URL.createObjectURL(d.blob);window.open(u,'_blank');return;}const bytes=new Uint8Array(await d.blob.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);MyCarNative.openDocument(btoa(binary),d.type||'application/octet-stream',d.name);}catch(err){showToast('تعذر فتح المستند');}});const del=document.createElement('button');del.type='button';del.className='rounded-lg px-3 py-2 text-xs font-bold border border-red-400/40 text-red-300 bg-red-500/10 hover:bg-red-500/20';del.textContent='حذف';del.addEventListener('click',()=>{if(!confirm('هل تريد حذف هذا المستند فقط؟ لن تتأثر باقي المستندات.'))return;const deleteTx=db.transaction('docs','readwrite');deleteTx.objectStore('docs').delete(d.id);deleteTx.oncomplete=()=>{showToast('تم حذف المستند');renderDocs();};deleteTx.onerror=()=>showToast('تعذر حذف المستند');});actions.append(a,del);el.append(info,actions);box.appendChild(el);});};}
     document.getElementById('saveDocuments').addEventListener('click',async()=>{const files=[...document.getElementById('documentFiles').files];if(!files.length){showToast('اختر مستندًا أولاً');return;}const title=document.getElementById('documentTitle').value.trim()||'مستند السيارة';const db=await dbPromise;const tx=db.transaction('docs','readwrite');files.forEach(f=>tx.objectStore('docs').add({title,name:f.name,type:f.type,blob:f,createdAt:Date.now()}));tx.oncomplete=()=>{showToast('تم الحفظ محليًا على الجهاز');renderDocs();};}); renderDocs();
     const pinKey='mycar_local_pin_v1';
     document.getElementById('setPin').addEventListener('click',()=>{const pin=document.getElementById('pinInput').value;if(!/^\d{4,8}$/.test(pin)){showToast('PIN لازم يكون من 4 إلى 8 أرقام');return;}localStorage.setItem(pinKey,pin);document.getElementById('pinStatus').textContent='تم حفظ PIN محليًا. تذكّر أنه ليس تشفيرًا للبيانات.';document.getElementById('pinInput').value='';});
