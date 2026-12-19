@@ -42,22 +42,7 @@
     .app-page[hidden] { display:none !important; }
     @media (max-width:420px) { .page-nav-inner { gap:4px; padding:5px; } .page-nav-btn { min-height:54px; font-size:10px; } .page-heading h2 { font-size:21px; } }
 
-    /* MY CAR PRO: cinematic car hero background */
-    header.bg-gradient-to-l.from-slate-900.via-slate-900.to-slate-800 {
-      background-image: linear-gradient(90deg, rgba(4,5,7,.82), rgba(4,5,7,.48)), url('./car-background.png') !important;
-      background-size: cover !important;
-      background-position: center 59% !important;
-      background-repeat: no-repeat !important;
-      border-color: #9b762f !important;
-      min-height: 235px;
-      box-shadow: 0 14px 34px rgba(0,0,0,.24);
-    }
-    @media (max-width: 640px) {
-      header.bg-gradient-to-l.from-slate-900.via-slate-900.to-slate-800 {
-        min-height: 260px;
-        background-position: center 58% !important;
-      }
-    }
+    /* Full-page car background is applied in the final override below. */
 
     .brand-car-icon { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; margin-inline-end:10px; border-radius:15px; background:#fff; color:#020617; font-size:27px; vertical-align:middle; filter:grayscale(1); }
     .brand-title { display:inline-block; vertical-align:middle; }
@@ -93,6 +78,64 @@
     .dark .app-page .text-slate-900,.dark .app-page .text-slate-800 { color:#f4f0e6!important; }
     .dark .app-page .border-slate-200,.dark .app-page .border-slate-300 { border-color:#514326!important; }
     @media(max-width:520px){ .page-nav-inner{grid-template-columns:repeat(4,minmax(0,1fr));} }
+
+
+    /* MY CAR PRO — full-screen car background, not just the header */
+    html, body { min-height:100%; }
+    body {
+      background-color:#050607 !important;
+      background-image:linear-gradient(rgba(3,5,8,.52),rgba(3,5,8,.70)),url('./car-background.png') !important;
+      background-position:center center !important;
+      background-size:cover !important;
+      background-repeat:no-repeat !important;
+      background-attachment:fixed !important;
+      color:#f8f5ed !important;
+    }
+    header.bg-gradient-to-l.from-slate-900.via-slate-900.to-slate-800 {
+      background:rgba(5,7,10,.62) !important;
+      background-image:linear-gradient(110deg,rgba(5,7,10,.72),rgba(5,7,10,.38)) !important;
+      border-color:#9b762f !important;
+      box-shadow:0 14px 34px rgba(0,0,0,.35);
+      backdrop-filter:blur(5px);
+    }
+    .app-page, .mycar-extra-card, .page-nav-inner {
+      backdrop-filter:blur(8px);
+    }
+    .mycar-extra-card { background:rgba(10,12,15,.82) !important; color:#f5f1e8 !important; border-color:rgba(227,196,119,.42) !important; }
+    .page-nav-inner { background:rgba(8,10,13,.82) !important; border-color:rgba(227,196,119,.38) !important; }
+    .page-nav-btn { color:#e8d9b5 !important; }
+    .page-nav-btn.active { background:linear-gradient(135deg,#8b6a2c,#d6ad55) !important; color:#111 !important; }
+    .page-heading h2,.page-heading p:last-child { color:#f5e5bb !important; }
+    @media (max-width:640px) { body { background-attachment:scroll !important; background-position:center top !important; } }
+
+
+    /* Theme-only correction: preserve the existing layout and car artwork. */
+    html:not(.dark) body {
+      background-color:#f4f5f7 !important;
+      background-image:linear-gradient(rgba(245,247,250,.30),rgba(235,239,244,.48)),url('./car-background.png') !important;
+      color:#18202b !important;
+    }
+    html:not(.dark) .mycar-extra-card,
+    html:not(.dark) .page-nav-inner,
+    html:not(.dark) .app-page .bg-white,
+    html:not(.dark) .app-page .bg-slate-50 {
+      background:rgba(255,255,255,.88) !important;
+      color:#202938 !important;
+      border-color:rgba(139,106,44,.30) !important;
+    }
+    html:not(.dark) .page-nav-btn { color:#596579 !important; }
+    html:not(.dark) .page-nav-btn.active {
+      background:linear-gradient(135deg,#8b6a2c,#d6ad55) !important;
+      color:#111 !important;
+    }
+    html:not(.dark) .mycar-muted { color:#596579 !important; }
+    html:not(.dark) .app-page .text-slate-900,
+    html:not(.dark) .app-page .text-slate-800 { color:#202938 !important; }
+    html.dark body {
+      background-color:#050607 !important;
+      background-image:linear-gradient(rgba(3,5,8,.52),rgba(3,5,8,.70)),url('./car-background.png') !important;
+      color:#f8f5ed !important;
+    }
 
 </style>
 </head>
@@ -518,7 +561,7 @@
 
 <main aria-label="القيادة" class="app-page space-y-5" data-app-page="drive" hidden>
  <div class="page-heading"><div><p class="page-eyebrow">MY CAR / DRIVE</p><h2>مساعد القيادة</h2><p>عداد سرعة GPS وفتح الملاحة والتنبيهات المحلية.</p></div></div>
- <section class="mycar-extra-card text-center space-y-4"><div class="mycar-muted font-bold">سرعتك الحالية</div><div class="text-6xl font-black" style="color:#e3c477"><span id="gpsSpeed">--</span></div><div class="mycar-muted">كم / ساعة</div><div id="gpsStatus" class="text-sm mycar-muted">اضغط بدء تحديد الموقع واسمح بإذن الموقع.</div><div class="flex flex-wrap justify-center gap-2"><button id="gpsStart" class="mycar-gold-btn">▶ بدء GPS</button><button id="gpsStop" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">إيقاف</button></div></section>
+ <section class="mycar-extra-card text-center space-y-4"><div class="mycar-muted font-bold">سرعتك الحالية</div><div class="text-6xl font-black" style="color:#e3c477"><span id="gpsSpeed">--</span></div><div class="mycar-muted">كم / ساعة</div><div class="rounded-xl p-3 space-y-2" style="background:rgba(227,196,119,.08);border:1px solid rgba(227,196,119,.25)"><label for="speedLimitInput" class="block font-bold" style="color:#e3c477">حدد سرعة التنبيه (كم/س)</label><div class="flex items-center justify-center gap-2"><input id="speedLimitInput" type="number" inputmode="numeric" min="10" max="200" step="1" value="60" class="rounded-xl p-3 text-center" style="width:120px;color:#111;background:#fff"/><button id="saveSpeedLimit" type="button" class="mycar-gold-btn">حفظ</button></div><p id="speedLimitStatus" class="text-xs mycar-muted">حد التنبيه الحالي: 60 كم/س</p></div><div id="gpsStatus" class="text-sm mycar-muted">اضغط بدء تحديد الموقع واسمح بإذن الموقع.</div><div class="flex flex-wrap justify-center gap-2"><button id="gpsStart" class="mycar-gold-btn">▶ بدء GPS</button><button id="gpsStop" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">إيقاف</button></div></section>
  <section class="mycar-extra-card space-y-3"><h3 class="font-extrabold text-lg" style="color:#e3c477">الملاحة</h3><p class="mycar-muted text-sm">اكتب وجهتك لفتح الاتجاهات عبر خرائط Google.</p><input id="destinationInput" class="w-full rounded-xl p-3" placeholder="مثال: مطار القاهرة الدولي"/><button id="openNavigation" class="mycar-gold-btn w-full">افتح الاتجاهات</button></section>
  <section class="mycar-extra-card space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-extrabold text-lg" style="color:#e3c477">رادارات مصر</h3><span id="radarCount" class="text-xs mycar-muted">56 سجلًا</span></div><p class="text-xs mycar-muted">قاعدة معلومات مجمعة من تقارير منشورة. المواقع الوصفية ليست إحداثيات مؤكدة، لذلك لا تُستخدم وحدها لتشغيل إنذار اقتراب.</p><input id="radarSearch" class="w-full rounded-xl p-3" placeholder="ابحث باسم الطريق أو المحافظة..." autocomplete="off"/><div class="flex flex-wrap gap-2"><button type="button" id="radarAll" class="mycar-gold-btn">الكل</button><button type="button" id="radarCoverage" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">طرق المنظومة</button><button type="button" id="radarReported" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">مواقع منشورة</button></div><div id="radarResults" class="space-y-2" aria-live="polite"></div><div class="rounded-xl p-3 text-xs" style="background:#24221c;color:#e8d9b5"><b style="color:#e3c477">حالة الإنذار التلقائي:</b><p class="mt-1">تنبيه الاقتراب على بُعد 300 متر يحتاج إحداثيات GPS مؤكدة لكل رادار. السجلات الحالية وصفية ولا تحتوي إحداثيات مؤكدة، لذلك لن يصدر صفيرًا وهميًا. عند إضافة نقاط موثقة يمكن تشغيل التنبيه الصوتي تلقائيًا.</p></div><p class="text-[11px] mycar-muted">المصادر وتواريخ النشر محفوظة مع كل سجل. التزم دائمًا بالسرعة المحددة واللوحات المرورية.</p></section>
 </main>
@@ -1669,7 +1712,26 @@ backupJsonBtn.addEventListener('click', () => {
     let speedAlarmActive = false;
     let speedAlarmTimer = null;
     let speedAudioContext = null;
-    const SPEED_LIMIT_KMH = 60;
+    const SPEED_LIMIT_STORAGE_KEY = 'mycar_speed_limit_kmh_v1';
+    const storedSpeedLimit = Number(localStorage.getItem(SPEED_LIMIT_STORAGE_KEY));
+    let SPEED_LIMIT_KMH = Number.isFinite(storedSpeedLimit) && storedSpeedLimit >= 10 && storedSpeedLimit <= 200 ? Math.round(storedSpeedLimit) : 60;
+    const speedLimitInput = document.getElementById('speedLimitInput');
+    const speedLimitStatus = document.getElementById('speedLimitStatus');
+    speedLimitInput.value = String(SPEED_LIMIT_KMH);
+    speedLimitStatus.textContent = 'حد التنبيه الحالي: ' + SPEED_LIMIT_KMH + ' كم/س';
+    document.getElementById('saveSpeedLimit').addEventListener('click', () => {
+      const value = Number(speedLimitInput.value);
+      if (!Number.isFinite(value) || value < 10 || value > 200 || !Number.isInteger(value)) {
+        speedLimitStatus.textContent = 'أدخل رقمًا صحيحًا من 10 إلى 200 كم/س.';
+        speedLimitStatus.style.color = '#ef4444';
+        return;
+      }
+      SPEED_LIMIT_KMH = value;
+      localStorage.setItem(SPEED_LIMIT_STORAGE_KEY, String(value));
+      speedLimitStatus.textContent = 'تم حفظ حد التنبيه: ' + value + ' كم/س';
+      speedLimitStatus.style.color = '#22c55e';
+      if (speedAlarmActive) stopSpeedAlarm();
+    });
     function speedBeep(){
       try {
         const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
