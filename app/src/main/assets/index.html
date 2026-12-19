@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#0f172a" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="My Car" name="apple-mobile-web-app-title"/>
+<link href="./manifest.json" rel="manifest"/>
+<link href="./icon-192.png" rel="apple-touch-icon"/>
+<title>My Car — متابع مصروفات السيارة</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+    }
+  
+    .page-nav { position: sticky; top: 8px; z-index: 30; }
+    .page-nav-inner { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; padding:7px; border:1px solid #e2e8f0; border-radius:18px; background:rgba(255,255,255,.92); box-shadow:0 8px 24px rgba(15,23,42,.07); backdrop-filter:blur(14px); }
+    .dark .page-nav-inner { background:rgba(15,23,42,.92); border-color:#334155; }
+    .page-nav-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:58px; border-radius:13px; color:#64748b; font-size:11px; font-weight:800; transition:.18s ease; }
+    .page-nav-btn .nav-icon { font-size:20px; line-height:1.1; }
+    .page-nav-btn.active { color:white; background:#0f172a; box-shadow:0 4px 12px rgba(15,23,42,.18); }
+    .dark .page-nav-btn.active { background:#2563eb; }
+    .page-heading { display:flex; align-items:center; justify-content:space-between; padding:4px 2px 0; }
+    .page-heading h2 { margin-top:2px; color:#0f172a; font-size:23px; font-weight:900; }
+    .dark .page-heading h2 { color:#f8fafc; }
+    .page-heading p:last-child { color:#64748b; font-size:12px; margin-top:2px; }
+    .dark .page-heading p:last-child { color:#94a3b8; }
+    .page-eyebrow { color:#0d9488 !important; font-size:9px !important; font-weight:900; letter-spacing:1.6px; }
+    .app-page[hidden] { display:none !important; }
+    @media (max-width:420px) { .page-nav-inner { gap:4px; padding:5px; } .page-nav-btn { min-height:54px; font-size:10px; } .page-heading h2 { font-size:21px; } }
+
+    .brand-car-icon { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; margin-inline-end:10px; border-radius:15px; background:#fff; color:#020617; font-size:27px; vertical-align:middle; filter:grayscale(1); }
+    .brand-title { display:inline-block; vertical-align:middle; }
+
+    :root { --my-gold:#d6ad55; --my-gold-light:#f4d98d; }
+    body { background:#090a0c !important; color:#f5f1e8 !important; }
+    .page-nav-inner { grid-template-columns:repeat(4,minmax(0,1fr)); background:rgba(13,14,16,.96)!important; border-color:#66532d!important; }
+    .page-nav-btn { color:#c8b98f; }
+    .page-nav-btn.active { background:linear-gradient(135deg,#8b6a2c,#d6ad55)!important; color:#111!important; }
+    .page-heading h2 { color:#f4d98d!important; }
+    .page-eyebrow { color:#d6ad55!important; }
+    .mycar-extra-card { background:linear-gradient(145deg,#171719,#0e0e10); border:1px solid #5b4927; border-radius:18px; padding:16px; color:#f7f0df; }
+    .mycar-extra-card input,.mycar-extra-card select { color:#111; }
+    .mycar-gold-btn { background:linear-gradient(135deg,#8b6a2c,#e3c477); color:#17130b; font-weight:900; border-radius:12px; padding:10px 14px; }
+    .mycar-muted { color:#c2b99f; }
+    .mycar-footer { text-align:center; color:#d6ad55; border-top:1px solid #66532d; padding:16px 8px 8px; margin-top:24px; font-weight:800; letter-spacing:.2px; }
+    .app-page { color:#f4f0e6; }
+    .app-page .bg-white,.app-page .bg-slate-50 { background:#171719!important; }
+    .app-page .text-slate-900,.app-page .text-slate-800 { color:#f4f0e6!important; }
+    .app-page .border-slate-200,.app-page .border-slate-300 { border-color:#514326!important; }
+    @media(max-width:520px){ .page-nav-inner{grid-template-columns:repeat(4,minmax(0,1fr));} }
+
+</style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<!-- Toast Notification -->
+<div class="no-print fixed bottom-4 left-4 z-50 hidden bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-300" id="toast"></div>
+<div id="pinGate" class="hidden fixed inset-0 z-[100] items-center justify-center p-5" style="background:#070707"><div class="mycar-extra-card w-full max-w-sm space-y-4 text-center"><div class="text-3xl">🔐</div><h2 class="text-xl font-black" style="color:#e3c477">My Car مقفول</h2><p class="mycar-muted text-sm">أدخل رقم PIN للمتابعة</p><input id="unlockPinInput" type="password" inputmode="numeric" maxlength="8" class="w-full rounded-xl p-3 text-center" placeholder="PIN"/><button id="unlockPinBtn" class="mycar-gold-btn w-full">فتح التطبيق</button><p id="unlockError" class="text-sm" style="color:#fca5a5"></p></div></div>
+<!-- Install on Mobile Modal -->
+
+<!-- Add Car Modal -->
+<div class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" id="addCarModal">
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 w-full max-w-md p-5 sm:p-6 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-extrabold text-slate-900 dark:text-white">إضافة سيارة جديدة</h3>
+<button class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-bold text-lg px-2 cursor-pointer" id="closeCarModalBtn" type="button">✕</button>
+</div>
+<form class="space-y-4" id="addCarForm">
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" for="newCarName">اسم أو موديل السيارة</label>
+<input class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 dark:text-white" id="newCarName" maxlength="40" placeholder="مثال: هيونداي إلنترا 2022" required="" type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer" type="submit">
+            حفظ السيارة
+          </button>
+<button class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold py-2.5 px-4 rounded-xl transition cursor-pointer" id="cancelCarModalBtn" type="button">
+            إلغاء
+          </button>
+</div>
+</form>
+</div>
+</div>
+<div class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+<!-- Header & Dark Mode Toggle -->
+<header class="bg-gradient-to-l from-slate-900 via-slate-900 to-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 text-white rounded-2xl shadow-sm border border-slate-800 p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="space-y-2">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">
+          إدارة متكاملة لتشغيل وصيانة السيارة
+        </div>
+<span aria-hidden="true" class="brand-car-icon">🚘</span><h1 class="text-2xl sm:text-3xl font-extrabold brand-title" dir="ltr">My Car</h1>
+<p class="text-sm text-slate-300">الوقود، الزيوت، السيور والفرامل، الإطارات والبطارية، قطع الغيار، التراخيص والتأمين، والتنبيهات الذكية</p>
+<!-- Car Selector Bar -->
+<div class="no-print flex flex-wrap items-center gap-2 pt-1">
+<label class="text-xs font-bold text-slate-300" for="carSelect">السيارة:</label>
+<select class="rounded-lg border border-slate-600 bg-slate-800 text-white px-3 py-1.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-400" id="carSelect">
+</select>
+<button class="text-xs font-bold text-blue-200 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/30 px-2.5 py-1.5 rounded-lg transition cursor-pointer" id="openAddCarBtn" type="button">
+            + سيارة جديدة
+          </button>
+<button class="hidden text-xs font-semibold text-rose-300 hover:bg-rose-500/20 px-2.5 py-1.5 rounded-lg transition cursor-pointer" id="deleteCarBtn" type="button">
+            حذف السيارة
+          </button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-3 shrink-0">
+<div class="flex items-center justify-between sm:justify-end gap-2 w-full md:w-auto">
+<!-- Dark Mode Toggle Button -->
+<button class="no-print inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 hover:bg-white/25 border border-white/20 text-white px-3 py-2 rounded-xl transition cursor-pointer" id="themeToggleBtn" type="button">
+<span id="themeToggleIcon">🌙</span>
+<span id="themeToggleLabel">الوضع الليلي</span>
+</button>
+<div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2 text-center md:text-right">
+<div class="text-[11px] text-slate-300">إجمالي مصروفات السيارة</div>
+<div class="text-xl font-extrabold text-white" id="allTimeTotal">0 ج.م</div>
+</div>
+</div>
+<div class="no-print flex flex-wrap items-center gap-2">
+
+
+<button class="text-xs font-bold text-slate-100 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition cursor-pointer" id="backupJsonBtn" type="button">
+            💾 نسخ احتياطي
+          </button>
+<label class="text-xs font-bold text-slate-100 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition cursor-pointer" for="restoreJsonInput">
+            📂 استعادة
+          </label>
+<input accept=".json" class="hidden" id="restoreJsonInput" type="file"/>
+</div>
+</div>
+</header><nav aria-label="التنقل بين صفحات التطبيق" class="page-nav no-print">
+<div class="page-nav-inner">
+<button aria-current="page" class="page-nav-btn active" data-page-target="home" type="button"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
+<button class="page-nav-btn" data-page-target="expenses" type="button"><span class="nav-icon">＋</span><span>المصروفات</span></button>
+<button class="page-nav-btn" data-page-target="reports" type="button"><span class="nav-icon">▥</span><span>التقارير</span></button>
+<button class="page-nav-btn" data-page-target="maintenance" type="button"><span class="nav-icon">⚙</span><span>الصيانة</span></button>
+<button class="page-nav-btn" data-page-target="drive" type="button"><span class="nav-icon">🚘</span><span>القيادة</span></button>
+<button class="page-nav-btn" data-page-target="emergency" type="button"><span class="nav-icon">🆘</span><span>الطوارئ</span></button>
+<button class="page-nav-btn" data-page-target="documents" type="button"><span class="nav-icon">📁</span><span>مستنداتي</span></button>
+<button class="page-nav-btn" data-page-target="security" type="button"><span class="nav-icon">🔐</span><span>الحماية</span></button>
+</div></nav><main aria-label="الرئيسية" class="app-page space-y-5" data-app-page="home"><div class="page-heading"><div><p class="page-eyebrow">MY CAR / الرئيسية</p><h2>الرئيسية</h2><p>ملخص سريع لحالة السيارة ومؤشرات الاستخدام.</p></div></div><section class="hidden rounded-2xl border p-4 sm:p-5 space-y-2.5" id="alertsBanner"></section><section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4">
+<div class="text-xs font-bold text-slate-500 dark:text-slate-400">معدل الاستهلاك</div>
+<div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1" id="kpiKmPerLiter">—</div>
+<div class="text-[11px] text-slate-400 mt-0.5">كيلومتر / لتر</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4">
+<div class="text-xs font-bold text-slate-500 dark:text-slate-400">لكل 100 كم</div>
+<div class="text-xl sm:text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1" id="kpiLitersPer100">—</div>
+<div class="text-[11px] text-slate-400 mt-0.5">لتر / 100 كيلومتر</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4">
+<div class="text-xs font-bold text-slate-500 dark:text-slate-400">تكلفة الكيلومتر (وقود)</div>
+<div class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" id="kpiCostPerKm">—</div>
+<div class="text-[11px] text-slate-400 mt-0.5">ج.م لكل كيلومتر</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4">
+<div class="text-xs font-bold text-slate-500 dark:text-slate-400">المسافة المسجلة</div>
+<div class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1" id="kpiDistance">—</div>
+<div class="text-[11px] text-slate-400 mt-0.5">بين أول وآخر قراءة عداد</div>
+</div>
+</section></main><main aria-label="المصروفات" class="app-page space-y-5" data-app-page="expenses"><div class="page-heading"><div><p class="page-eyebrow">MY CAR / المصروفات</p><h2>المصروفات</h2><p>سجّل مصروفاتك وتابع كل العمليات المسجلة.</p></div></div><section class="no-print bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 h-fit" id="formSection">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2" id="formTitle">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+          إضافة مصروف جديد
+        </h2>
+<form class="space-y-4" id="expenseForm">
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" for="expenseDate">التاريخ</label>
+<input class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 dark:text-white" id="expenseDate" required="" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" for="expenseCategory">البند / الفئة</label>
+<select class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 dark:text-white" id="expenseCategory" required="">
+<option value="بنزين">⛽ وقود وبنزين</option>
+<option value="زيت">🛢️ زيوت وفلاتر</option>
+<option value="السيور">⚙️ سيور وفرامل</option>
+<option value="الإطارات">🛞 إطارات وبطارية</option>
+<option value="قطع غيار">🔧 قطع غيار وصيانة</option>
+<option value="تراخيص وتأمين">📄 تراخيص وتأمين</option>
+<option value="تشغيل يومي">🛣️ تشغيل يومي (غسيل/جراج/كارتة)</option>
+<option value="صيانة وأخرى">🧰 صيانة وأخرى</option>
+</select>
+</div>
+<!-- Quick Preset Chips -->
+<div class="flex flex-wrap gap-1.5" id="quickPresetsContainer"></div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" for="expenseAmount">التكلفة (ج.م)</label>
+<input class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 dark:text-white" id="expenseAmount" min="1" placeholder="مثال: 450" required="" step="0.01" type="number"/>
+</div>
+<!-- Odometer & Liters -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3" id="fuelFieldsWrapper">
+<div>
+<label class="block text-xs font-bold text-amber-900 dark:text-amber-300 mb-1" for="expenseOdometer">قراءة العداد (كم)</label>
+<input class="w-full rounded-lg border border-amber-300 dark:border-amber-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-800 dark:text-white" id="expenseOdometer" min="0" placeholder="مثال: 45600" step="1" type="number"/>
+</div>
+<div id="litersFieldWrapper">
+<label class="block text-xs font-bold text-amber-900 dark:text-amber-300 mb-1" for="expenseLiters">عدد اللترات</label>
+<input class="w-full rounded-lg border border-amber-300 dark:border-amber-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-800 dark:text-white" id="expenseLiters" min="0.1" placeholder="مثال: 35" step="0.1" type="number"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1" for="expenseNote">التفاصيل / الملاحظة</label>
+<input class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 dark:text-white" id="expenseNote" maxlength="80" placeholder="اختر من الأزرار السريعة بالأعلى أو اكتب ملاحظة" type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer" id="submitFormBtn" type="submit">
+              + إضافة المصروف
+            </button>
+<button class="hidden bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer" id="cancelEditBtn" type="button">
+              إلغاء
+            </button>
+</div>
+</form>
+</section><section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+          سجل المصروفات (<span id="listCount">0</span>)
+        </h2>
+<div class="no-print flex flex-wrap items-center gap-2">
+<input class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs sm:text-sm bg-white dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-52" id="searchQueryInput" placeholder="ابحث في التفاصيل أو التاريخ..." type="search"/>
+<select class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs sm:text-sm bg-white dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" id="filterCategory">
+<option value="all">كل البنود</option>
+<option value="بنزين">⛽ وقود وبنزين</option>
+<option value="زيت">🛢️ زيوت وفلاتر</option>
+<option value="السيور">⚙️ سيور وفرامل</option>
+<option value="الإطارات">🛞 إطارات وبطارية</option>
+<option value="قطع غيار">🔧 قطع غيار وصيانة</option>
+<option value="تراخيص وتأمين">📄 تراخيص وتأمين</option>
+<option value="تشغيل يومي">🛣️ تشغيل يومي</option>
+<option value="صيانة وأخرى">🧰 صيانة وأخرى</option>
+</select>
+<button class="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg transition cursor-pointer" id="exportCsvBtn" type="button">
+            ⬇ تصدير CSV
+          </button>
+<button class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 py-1.5 rounded-lg transition cursor-pointer" id="resetSampleBtn" type="button">
+            استعادة أمثلة تجريبية
+          </button>
+</div>
+</div>
+<div class="divide-y divide-slate-100 dark:divide-slate-800" id="expenseList"></div>
+</section></main><main aria-label="التقارير" class="app-page space-y-5" data-app-page="reports"><div class="page-heading"><div><p class="page-eyebrow">MY CAR / التقارير</p><h2>التقارير</h2><p>تحليل المصروفات ومقارنة التكاليف عبر الوقت.</p></div></div><section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+            تقارير التكلفة حسب التاريخ
+          </h2>
+<div class="no-print inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 self-start sm:self-auto" role="tablist">
+<button class="period-tab px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition cursor-pointer" data-period="weekly" type="button">أسبوعي</button>
+<button class="period-tab px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition cursor-pointer" data-period="monthly" type="button">شهري</button>
+<button class="period-tab px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition cursor-pointer" data-period="yearly" type="button">سنوي</button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5">
+<div>
+<div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الفترة المعروضة</div>
+<div class="text-sm font-bold text-slate-800 dark:text-white mt-0.5" id="periodRangeLabel">—</div>
+</div>
+<div class="no-print flex items-center gap-2">
+<label class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap" for="reportAnchorDate">اختر تاريخًا:</label>
+<input class="rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 text-xs sm:text-sm bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" id="reportAnchorDate" type="date"/>
+</div>
+</div>
+<div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl p-4 flex items-center justify-between">
+<div>
+<div class="text-xs font-bold text-emerald-700 dark:text-emerald-300" id="periodSummaryTitle">إجمالي تكلفة الفترة</div>
+<div class="text-2xl font-extrabold text-emerald-950 dark:text-emerald-100 mt-0.5" id="periodTotal">0 ج.م</div>
+</div>
+<div class="text-left">
+<div class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">عدد العمليات</div>
+<div class="text-lg font-extrabold text-emerald-900 dark:text-emerald-100 mt-0.5" id="periodCount">0</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+<div class="md:col-span-5 relative h-60">
+<canvas id="categoryChart"></canvas>
+</div>
+<div class="md:col-span-7 grid grid-cols-2 gap-2" id="categoryBreakdown"></div>
+</div>
+</section><section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+          مقارنة المصروفات الشهرية لسنة <span id="barChartYear">2026</span>
+</h2>
+<span class="text-xs text-slate-500 dark:text-slate-400">إجمالي التكلفة في كل شهر من أشهر السنة المختارة</span>
+</div>
+<div class="relative h-60">
+<canvas id="monthlyBarChart"></canvas>
+</div>
+</section></main><main aria-label="الصيانة" class="app-page space-y-5" data-app-page="maintenance"><div class="page-heading"><div><p class="page-eyebrow">MY CAR / الصيانة</p><h2>الصيانة</h2><p>تابع مواعيد الصيانة والعمر الافتراضي لقطع السيارة.</p></div></div><section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+<div>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block"></span>
+          متابعة العمر الافتراضي وتنبيهات قطع الغيار والصيانة
+        </h2>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">حساب تلقائي لنسبة استهلاك العمر الافتراضي بالمسافة والتاريخ للزيوت، السيور، الإطارات، قطع الغيار، والتراخيص</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- 1. Oil & Filters -->
+<div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-3 flex flex-col justify-between">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+<span>🛢️</span>
+<span>الزيوت والفلاتر</span>
+</div>
+<select class="no-print rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1 text-xs font-bold bg-white dark:bg-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500" id="oilIntervalSelect">
+<option value="3000">كل 3,000 كم</option>
+<option value="5000">كل 5,000 كم</option>
+<option value="7500">كل 7,500 كم</option>
+<option value="10000">كل 10,000 كم</option>
+</select>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" id="oilSubtitle">بانتظار تسجيل تغيير زيت</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-500 dark:text-slate-400">المقطوعة: <strong class="text-slate-900 dark:text-white" id="oilDrivenKm">—</strong></span>
+<span class="text-slate-500 dark:text-slate-400">المتبقي: <strong class="text-slate-900 dark:text-white" id="oilRemainingKm">—</strong></span>
+</div>
+<div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full transition-all duration-300" id="oilProgressBar" style="width: 0%;"></div>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200" id="oilStatusBadge">
+                بانتظار قراءة عداد
+              </span>
+<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400" id="oilWearPct">0%</span>
+</div>
+</div>
+</div>
+<!-- 2. Belts & Brakes (السيور والفرامل) -->
+<div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-3 flex flex-col justify-between">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+<span>⚙️</span>
+<span>السيور والفرامل</span>
+</div>
+<select class="no-print rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1 text-xs font-bold bg-white dark:bg-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" id="beltsIntervalSelect">
+<option value="30000|2">30,000 كم / سنتان</option>
+<option value="40000|2">40,000 كم / سنتان</option>
+<option value="60000|3">60,000 كم / 3 سنوات</option>
+<option value="80000|4">80,000 كم / 4 سنوات</option>
+</select>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" id="beltsSubtitle">بانتظار تسجيل تغيير السيور</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-500 dark:text-slate-400">آخر تغيير: <strong class="text-slate-900 dark:text-white" id="beltsLastDate">—</strong></span>
+<span class="text-slate-500 dark:text-slate-400">القادم: <strong class="text-slate-900 dark:text-white" id="beltsNextDate">—</strong></span>
+</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">
+              المتبقي بالعداد: <strong class="text-slate-900 dark:text-white" id="beltsRemainingKm">—</strong>
+</div>
+<div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full transition-all duration-300" id="beltsProgressBar" style="width: 0%;"></div>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200" id="beltsStatusBadge">
+                بانتظار تسجيل
+              </span>
+<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400" id="beltsWearPct">0%</span>
+</div>
+</div>
+</div>
+<!-- 3. Tires & Battery (الإطارات والبطارية) -->
+<div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-3 flex flex-col justify-between">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+<span>🛞</span>
+<span>الإطارات والبطارية</span>
+</div>
+<select class="no-print rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1 text-xs font-bold bg-white dark:bg-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500" id="tiresIntervalSelect">
+<option value="40000|2">40,000 كم / سنتان</option>
+<option value="50000|3">50,000 كم / 3 سنوات</option>
+<option value="60000|4">60,000 كم / 4 سنوات</option>
+<option value="70000|5">70,000 كم / 5 سنوات</option>
+</select>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" id="tiresSubtitle">بانتظار تسجيل تغيير الإطارات</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-500 dark:text-slate-400">آخر تغيير: <strong class="text-slate-900 dark:text-white" id="tiresLastDate">—</strong></span>
+<span class="text-slate-500 dark:text-slate-400">القادم: <strong class="text-slate-900 dark:text-white" id="tiresNextDate">—</strong></span>
+</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">
+              المتبقي بالعداد: <strong class="text-slate-900 dark:text-white" id="tiresRemainingKm">—</strong>
+</div>
+<div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full transition-all duration-300" id="tiresProgressBar" style="width: 0%;"></div>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200" id="tiresStatusBadge">
+                بانتظار تسجيل
+              </span>
+<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400" id="tiresWearPct">0%</span>
+</div>
+</div>
+</div>
+<!-- 4. Spare Parts & Periodic Tune-up (قطع الغيار والبوجيهات) -->
+<div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-3 flex flex-col justify-between">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+<span>🔧</span>
+<span>قطع غيار (بوجيهات/عفشة)</span>
+</div>
+<select class="no-print rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1 text-xs font-bold bg-white dark:bg-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500" id="partsIntervalSelect">
+<option value="20000|1">20,000 كم / سنة</option>
+<option value="30000|2">30,000 كم / سنتان</option>
+<option value="40000|2">40,000 كم / سنتان</option>
+<option value="60000|3">60,000 كم / 3 سنوات</option>
+</select>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" id="partsSubtitle">بانتظار تسجيل قطع الغيار</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-500 dark:text-slate-400">آخر تغيير: <strong class="text-slate-900 dark:text-white" id="partsLastDate">—</strong></span>
+<span class="text-slate-500 dark:text-slate-400">القادم: <strong class="text-slate-900 dark:text-white" id="partsNextDate">—</strong></span>
+</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">
+              المتبقي بالعداد: <strong class="text-slate-900 dark:text-white" id="partsRemainingKm">—</strong>
+</div>
+<div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full transition-all duration-300" id="partsProgressBar" style="width: 0%;"></div>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200" id="partsStatusBadge">
+                بانتظار تسجيل
+              </span>
+<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400" id="partsWearPct">0%</span>
+</div>
+</div>
+</div>
+<!-- 5. Licensing & Insurance (التراخيص والتأمين) -->
+<div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-3 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+<span>📄</span>
+<span>التراخيص والتأمين والفحص الفني</span>
+</div>
+<select class="no-print rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1 text-xs font-bold bg-white dark:bg-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500" id="licenseIntervalSelect">
+<option value="1">تجديد سنوي (سنة)</option>
+<option value="2">كل سنتين</option>
+<option value="3">كل 3 سنوات</option>
+</select>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" id="licenseSubtitle">بانتظار تسجيل تجديد الرخصة أو التأمين</p>
+</div>
+<div class="space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+<span class="text-slate-500 dark:text-slate-400">آخر تجديد: <strong class="text-slate-900 dark:text-white" id="licenseLastDate">—</strong></span>
+<span class="text-slate-500 dark:text-slate-400">الانتهاء المتوقع: <strong class="text-slate-900 dark:text-white" id="licenseNextDate">—</strong></span>
+<span class="text-slate-500 dark:text-slate-400">المدة المتبقية: <strong class="text-slate-900 dark:text-white" id="licenseRemainingDays">—</strong></span>
+</div>
+<div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full transition-all duration-300" id="licenseProgressBar" style="width: 0%;"></div>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200" id="licenseStatusBadge">
+              بانتظار تسجيل
+            </span>
+</div>
+</div>
+</div>
+</section></main>
+
+<main aria-label="القيادة" class="app-page space-y-5" data-app-page="drive" hidden>
+ <div class="page-heading"><div><p class="page-eyebrow">MY CAR / DRIVE</p><h2>مساعد القيادة</h2><p>عداد سرعة GPS وفتح الملاحة والتنبيهات المحلية.</p></div></div>
+ <section class="mycar-extra-card text-center space-y-4"><div class="mycar-muted font-bold">سرعتك الحالية</div><div class="text-6xl font-black" style="color:#e3c477"><span id="gpsSpeed">--</span></div><div class="mycar-muted">كم / ساعة</div><div id="gpsStatus" class="text-sm mycar-muted">اضغط بدء تحديد الموقع واسمح بإذن الموقع.</div><div class="flex flex-wrap justify-center gap-2"><button id="gpsStart" class="mycar-gold-btn">▶ بدء GPS</button><button id="gpsStop" class="mycar-gold-btn" style="background:#39332a;color:#f4d98d">إيقاف</button></div></section>
+ <section class="mycar-extra-card space-y-3"><h3 class="font-extrabold text-lg" style="color:#e3c477">الملاحة</h3><p class="mycar-muted text-sm">اكتب وجهتك لفتح الاتجاهات عبر خرائط Google.</p><input id="destinationInput" class="w-full rounded-xl p-3" placeholder="مثال: مطار القاهرة الدولي"/><button id="openNavigation" class="mycar-gold-btn w-full">افتح الاتجاهات</button></section>
+ <section class="mycar-extra-card space-y-2"><h3 class="font-extrabold" style="color:#e3c477">تنبيهات الرادار</h3><p class="text-sm mycar-muted">لا توجد في السورس قاعدة بيانات موثقة ومكتملة لكاميرات السرعة في مصر. لن أعرض رادارات وهمية أو أدّعي تغطية كل المحافظات. يمكن إضافة مصدر بيانات موثوق لاحقًا قبل تفعيل التنبيه الصوتي.</p><div class="text-xs mycar-muted">تنبيه: GPS وحده لا يكتشف كاميرات السرعة.</div></section>
+</main>
+<main aria-label="الطوارئ" class="app-page space-y-5" data-app-page="emergency" hidden>
+ <div class="page-heading"><div><p class="page-eyebrow">MY CAR / SOS</p><h2>جهات اتصال الطوارئ</h2><p>أضف أكثر من رقم واتصل به مباشرة.</p></div></div>
+ <section class="mycar-extra-card space-y-3"><input id="emergencyName" class="w-full rounded-xl p-3" placeholder="اسم جهة الاتصال"/><input id="emergencyPhone" class="w-full rounded-xl p-3" type="tel" placeholder="رقم الهاتف"/><button id="saveEmergency" class="mycar-gold-btn w-full">إضافة جهة اتصال</button><div id="emergencyList" class="space-y-2"></div></section>
+</main>
+<main aria-label="مستنداتي" class="app-page space-y-5" data-app-page="documents" hidden>
+ <div class="page-heading"><div><p class="page-eyebrow">MY CAR / DOCUMENTS</p><h2>محفظة المستندات</h2><p>احفظ صور الرخص ومستندات السيارة على هذا الجهاز.</p></div></div>
+ <section class="mycar-extra-card space-y-3"><input id="documentTitle" class="w-full rounded-xl p-3" placeholder="اسم المستند (رخصة / تأمين...)"/><input id="documentFiles" class="w-full rounded-xl p-3" type="file" accept="image/*,.pdf" multiple/><button id="saveDocuments" class="mycar-gold-btn w-full">حفظ المستندات محليًا</button><p class="text-xs mycar-muted">المستندات تحفظ في مساحة التطبيق على الجهاز ولا تُرفع إلى خادم. حذف بيانات التطبيق قد يؤدي لفقدانها؛ احتفظ بنسخة خارجية.</p><div id="documentList" class="space-y-2"></div></section>
+</main>
+<main aria-label="الحماية" class="app-page space-y-5" data-app-page="security" hidden>
+ <div class="page-heading"><div><p class="page-eyebrow">MY CAR / SECURITY</p><h2>حماية التطبيق</h2><p>قفل برقم PIN احتياطي على هذا الجهاز.</p></div></div>
+ <section class="mycar-extra-card space-y-3"><p class="mycar-muted text-sm">أنشئ رقمًا من 4 إلى 8 أرقام. هذا قفل داخل التطبيق وليس تشفيرًا للملفات أو بديلًا عن بصمة Android.</p><input id="pinInput" class="w-full rounded-xl p-3" type="password" inputmode="numeric" maxlength="8" placeholder="PIN من 4 إلى 8 أرقام"/><button id="setPin" class="mycar-gold-btn w-full">حفظ / تغيير PIN</button><button id="enableBiometric" class="mycar-gold-btn w-full" style="background:#39332a;color:#f4d98d">تفعيل / اختبار البصمة</button><button id="lockNow" class="mycar-gold-btn w-full" style="background:#39332a;color:#f4d98d">قفل التطبيق الآن</button><div id="pinStatus" class="text-sm mycar-muted"></div></section>
+</main>
+
+<!-- Smart Active Alerts Banner (تنبيهات العمر الافتراضي النشطة) -->
+
+<!-- Fuel Efficiency KPIs -->
+
+<!-- Periodic Maintenance & Lifespan Alerts -->
+
+
+<!-- Monthly Trend Bar Chart -->
+
+<!-- 3. Expenses History List with Search & Export -->
+
+</div>
+<script>
+    const APP_STORAGE_KEY = 'car_tracker_full_state_v4';
+    const THEME_STORAGE_KEY = 'car_tracker_theme_mode';
+
+    const CATEGORIES = [
+      { id: 'بنزين', label: 'وقود وبنزين', icon: '⛽', color: '#f59e0b', badge: 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800', presets: ['تفويلة 92', 'تفويلة 95', 'شحن / غاز'] },
+      { id: 'زيت', label: 'زيوت وفلاتر', icon: '🛢️', color: '#0284c7', badge: 'bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800', presets: ['زيت موتور + فلتر', 'زيت فتيس', 'فلتر هواء وتكييف'] },
+      { id: 'السيور', label: 'سيور وفرامل', icon: '⚙️', color: '#0d9488', badge: 'bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-800', presets: ['سير كاتينة', 'سير مجموعة', 'تيل فرامل أمامي', 'طقم طنابير'] },
+      { id: 'الإطارات', label: 'إطارات وبطارية', icon: '🛞', color: '#e11d48', badge: 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800', presets: ['طقم كاوتش جديد', 'تغيير بطارية', 'ضبط زوايا وترصيص'] },
+      { id: 'قطع غيار', label: 'قطع غيار وصيانة', icon: '🔧', color: '#9333ea', badge: 'bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-800', presets: ['بوجيهات', 'صيانة عفشة', 'شحن فريون تكييف', 'مصنعية صيانة'] },
+      { id: 'تراخيص وتأمين', label: 'تراخيص وتأمين', icon: '📄', color: '#0891b2', badge: 'bg-cyan-50 dark:bg-cyan-950/50 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800', presets: ['تجديد رخصة السيارة', 'تأمين شامل', 'فحص فني وملصق'] },
+      { id: 'تشغيل يومي', label: 'تشغيل يومي', icon: '🛣️', color: '#64748b', badge: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700', presets: ['غسيل وتلميع', 'اشتراك جراج شهري', 'كارتة وبوابات'] },
+      { id: 'صيانة وأخرى', label: 'صيانة وأخرى', icon: '🧰', color: '#475569', badge: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700', presets: ['فحص كمبيوتر', 'سمكرة ودوكو', 'طوارئ طريق'] }
+    ];
+
+    const ARABIC_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function shiftDateISO(baseISO, daysDelta) {
+      const [y, m, d] = baseISO.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + daysDelta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function addYearsISO(baseISO, yearsToAdd) {
+      const [y, m, d] = baseISO.split('-').map(Number);
+      const dt = new Date(y + yearsToAdd, m - 1, d);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function getSampleExpenses() {
+      const today = getTodayISO();
+      return [
+        { id: 'sample-1', date: today, category: 'بنزين', amount: 520, odometer: 45420, liters: 38, note: 'تفويلة 92' },
+        { id: 'sample-2', date: shiftDateISO(today, -3), category: 'زيت', amount: 1150, odometer: 45200, liters: null, note: 'زيت موتور + فلتر' },
+        { id: 'sample-3', date: shiftDateISO(today, -5), category: 'تشغيل يومي', amount: 250, odometer: null, liters: null, note: 'غسيل وتلميع' },
+        { id: 'sample-4', date: shiftDateISO(today, -8), category: 'بنزين', amount: 480, odometer: 45000, liters: 35, note: 'تفويلة 92' },
+        { id: 'sample-5', date: shiftDateISO(today, -200), category: 'قطع غيار', amount: 950, odometer: 18000, liters: null, note: 'بوجيهات وصيانة دورية' },
+        { id: 'sample-6', date: shiftDateISO(today, -120), category: 'السيور', amount: 1650, odometer: 40000, liters: null, note: 'سير كاتينة وسير مجموعة' },
+        { id: 'sample-7', date: shiftDateISO(today, -340), category: 'تراخيص وتأمين', amount: 2800, odometer: null, liters: null, note: 'تجديد رخصة السيارة' },
+        { id: 'sample-8', date: shiftDateISO(today, -400), category: 'الإطارات', amount: 9200, odometer: 25000, liters: null, note: 'طقم كاوتش جديد' }
+      ];
+    }
+
+    function getDefaultState() {
+      return {
+        activeCarId: 'car-1',
+        cars: [
+          {
+            id: 'car-1',
+            name: 'سيارتي الأولى',
+            oilIntervalKm: 5000,
+            beltsRule: '40000|2',
+            tiresRule: '50000|3',
+            partsRule: '30000|2',
+            licenseYears: 1,
+            expenses: getSampleExpenses()
+          }
+        ]
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(APP_STORAGE_KEY) ||
+          localStorage.getItem('car_tracker_full_state_v3') ||
+          localStorage.getItem('car_tracker_full_state_v2') ||
+          localStorage.getItem('car_tracker_full_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return getDefaultState();
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    let isDarkMode = false;
+    try {
+      isDarkMode = localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+    } catch (e) {}
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('themeToggleIcon');
+      const labelEl = document.getElementById('themeToggleLabel');
+      if (isDarkMode) {
+        htmlEl.classList.add('dark');
+        if (iconEl) iconEl.textContent = '☀️';
+        if (labelEl) labelEl.textContent = 'الوضع النهاري';
+      } else {
+        htmlEl.classList.remove('dark');
+        if (iconEl) iconEl.textContent = '🌙';
+        if (labelEl) labelEl.textContent = 'الوضع الليلي';
+      }
+    }
+
+    let appState = loadAppState();
+    let activePeriod = 'monthly';
+    let activeFilterCategory = 'all';
+    let searchQuery = '';
+    let editingId = null;
+    let categoryChartInstance = null;
+    let monthlyBarChartInstance = null;
+
+    function getActiveCar() {
+      let car = appState.cars.find((c) => c.id === appState.activeCarId);
+      if (!car) {
+        car = appState.cars[0];
+        appState.activeCarId = car.id;
+      }
+      return car;
+    }
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const carSelect = document.getElementById('carSelect');
+    const openAddCarBtn = document.getElementById('openAddCarBtn');
+    const deleteCarBtn = document.getElementById('deleteCarBtn');
+    const addCarModal = document.getElementById('addCarModal');
+    const addCarForm = document.getElementById('addCarForm');
+    const newCarNameInput = document.getElementById('newCarName');
+    const closeCarModalBtn = document.getElementById('closeCarModalBtn');
+    const cancelCarModalBtn = document.getElementById('cancelCarModalBtn');
+    const backupJsonBtn = document.getElementById('backupJsonBtn');
+    const restoreJsonInput = document.getElementById('restoreJsonInput');
+
+    const formSection = document.getElementById('formSection');
+    const formTitle = document.getElementById('formTitle');
+    const submitFormBtn = document.getElementById('submitFormBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const expenseForm = document.getElementById('expenseForm');
+    const expenseDateInput = document.getElementById('expenseDate');
+    const expenseCategoryInput = document.getElementById('expenseCategory');
+    const quickPresetsContainer = document.getElementById('quickPresetsContainer');
+    const expenseAmountInput = document.getElementById('expenseAmount');
+    const expenseOdometerInput = document.getElementById('expenseOdometer');
+    const expenseLitersInput = document.getElementById('expenseLiters');
+    const litersFieldWrapper = document.getElementById('litersFieldWrapper');
+    const expenseNoteInput = document.getElementById('expenseNote');
+    const reportAnchorDateInput = document.getElementById('reportAnchorDate');
+    const filterCategorySelect = document.getElementById('filterCategory');
+    const searchQueryInput = document.getElementById('searchQueryInput');
+    const oilIntervalSelect = document.getElementById('oilIntervalSelect');
+    const beltsIntervalSelect = document.getElementById('beltsIntervalSelect');
+    const tiresIntervalSelect = document.getElementById('tiresIntervalSelect');
+    const partsIntervalSelect = document.getElementById('partsIntervalSelect');
+    const licenseIntervalSelect = document.getElementById('licenseIntervalSelect');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const resetSampleBtn = document.getElementById('resetSampleBtn');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 2400);
+    }
+
+    function formatCurrency(val) {
+      const num = Number(val) || 0;
+      return `${num.toLocaleString('en-US', { maximumFractionDigits: 2 })} ج.م`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderQuickPresets() {
+      const cat = CATEGORIES.find((c) => c.id === expenseCategoryInput.value) || CATEGORIES[0];
+      quickPresetsContainer.innerHTML = cat.presets.map((p) => `
+        <button type="button" data-preset="${escapeHtml(p)}"
+          class="text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-full transition cursor-pointer">
+          + ${escapeHtml(p)}
+        </button>
+      `).join('');
+    }
+
+    function toggleFuelFields() {
+      if (expenseCategoryInput.value === 'بنزين') {
+        litersFieldWrapper.classList.remove('hidden');
+      } else {
+        litersFieldWrapper.classList.add('hidden');
+        expenseLitersInput.value = '';
+      }
+      renderQuickPresets();
+    }
+
+    function setEditMode(item) {
+      if (!item) {
+        editingId = null;
+        formTitle.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> إضافة مصروف جديد';
+        submitFormBtn.textContent = '+ إضافة المصروف';
+        submitFormBtn.className = 'flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer';
+        cancelEditBtn.classList.add('hidden');
+        expenseAmountInput.value = '';
+        expenseOdometerInput.value = '';
+        expenseLitersInput.value = '';
+        expenseNoteInput.value = '';
+        return;
+      }
+
+      editingId = item.id;
+      expenseDateInput.value = item.date;
+      expenseCategoryInput.value = item.category;
+      toggleFuelFields();
+      expenseAmountInput.value = item.amount;
+      expenseOdometerInput.value = item.odometer ?? '';
+      expenseLitersInput.value = item.liters ?? '';
+      expenseNoteInput.value = item.note || '';
+
+      formTitle.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> تعديل المصروف';
+      submitFormBtn.textContent = 'حفظ التعديلات';
+      submitFormBtn.className = 'flex-1 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer';
+      cancelEditBtn.classList.remove('hidden');
+      formSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderCarSelector() {
+      carSelect.innerHTML = appState.cars
+        .map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
+        .join('');
+      carSelect.value = appState.activeCarId;
+      if (appState.cars.length > 1) {
+        deleteCarBtn.classList.remove('hidden');
+      } else {
+        deleteCarBtn.classList.add('hidden');
+      }
+    }
+
+    function computeFuelMetrics(expenses) {
+      const fuelEntries = expenses
+        .filter((e) => e.category === 'بنزين' && Number(e.odometer) > 0)
+        .sort((a, b) => Number(a.odometer) - Number(b.odometer));
+
+      const allOdometer = expenses
+        .filter((e) => Number(e.odometer) > 0)
+        .map((e) => Number(e.odometer));
+
+      const kpiKmPerLiter = document.getElementById('kpiKmPerLiter');
+      const kpiLitersPer100 = document.getElementById('kpiLitersPer100');
+      const kpiCostPerKm = document.getElementById('kpiCostPerKm');
+      const kpiDistance = document.getElementById('kpiDistance');
+
+      if (allOdometer.length >= 2) {
+        const totalDist = Math.max(...allOdometer) - Math.min(...allOdometer);
+        kpiDistance.textContent = totalDist > 0 ? `${totalDist.toLocaleString('en-US')} كم` : '—';
+      } else {
+        kpiDistance.textContent = '—';
+      }
+
+      if (fuelEntries.length < 2) {
+        kpiKmPerLiter.textContent = '—';
+        kpiLitersPer100.textContent = '—';
+        kpiCostPerKm.textContent = '—';
+        return;
+      }
+
+      const distance = Number(fuelEntries[fuelEntries.length - 1].odometer) - Number(fuelEntries[0].odometer);
+      const subsequentFuel = fuelEntries.slice(1);
+      const totalLiters = subsequentFuel.reduce((sum, e) => sum + (Number(e.liters) || 0), 0);
+      const totalFuelCost = subsequentFuel.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+
+      if (distance > 0 && totalLiters > 0) {
+        kpiKmPerLiter.textContent = (distance / totalLiters).toFixed(1);
+        kpiLitersPer100.textContent = ((totalLiters / distance) * 100).toFixed(1);
+      } else {
+        kpiKmPerLiter.textContent = '—';
+        kpiLitersPer100.textContent = '—';
+      }
+
+      if (distance > 0 && totalFuelCost > 0) {
+        kpiCostPerKm.textContent = `${(totalFuelCost / distance).toFixed(2)} ج.م`;
+      } else {
+        kpiCostPerKm.textContent = '—';
+      }
+    }
+
+    function computeOilMaintenance(car) {
+      const expenses = car.expenses;
+      const oilIntervalKm = car.oilIntervalKm || 5000;
+      oilIntervalSelect.value = String(oilIntervalKm);
+
+      const oilEntries = expenses
+        .filter((e) => e.category === 'زيت' && Number(e.odometer) > 0)
+        .sort((a, b) => Number(b.odometer) - Number(a.odometer));
+
+      const allOdometer = expenses
+        .filter((e) => Number(e.odometer) > 0)
+        .map((e) => Number(e.odometer));
+
+      const drivenEl = document.getElementById('oilDrivenKm');
+      const remainingEl = document.getElementById('oilRemainingKm');
+      const badgeEl = document.getElementById('oilStatusBadge');
+      const barEl = document.getElementById('oilProgressBar');
+      const pctEl = document.getElementById('oilWearPct');
+      const subtitleEl = document.getElementById('oilSubtitle');
+
+      if (oilEntries.length === 0 || allOdometer.length === 0) {
+        drivenEl.textContent = '—';
+        remainingEl.textContent = '—';
+        pctEl.textContent = '0%';
+        badgeEl.textContent = 'سجّل تغيير زيت مع قراءة العداد';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+        barEl.style.width = '0%';
+        barEl.className = 'h-full bg-slate-400 rounded-full transition-all duration-300';
+        subtitleEl.textContent = 'أضف مصروف "زيوت وفلاتر" مع قراءة العداد لتفعيل التذكير';
+        return null;
+      }
+
+      const lastOil = oilEntries[0];
+      const lastOilOdo = Number(lastOil.odometer);
+      const maxOdo = Math.max(...allOdometer);
+      const driven = Math.max(0, maxOdo - lastOilOdo);
+      const remaining = oilIntervalKm - driven;
+      const ratio = Math.min(100, Math.round((driven / oilIntervalKm) * 100));
+
+      subtitleEl.textContent = `آخر تغيير: ${lastOil.date} (عند ${lastOilOdo.toLocaleString('en-US')} كم)`;
+      drivenEl.textContent = `${driven.toLocaleString('en-US')} كم`;
+      pctEl.textContent = `${ratio}%`;
+      barEl.style.width = `${ratio}%`;
+
+      if (remaining <= 0) {
+        remainingEl.textContent = `تجاوزت بـ ${Math.abs(remaining).toLocaleString('en-US')} كم`;
+        badgeEl.textContent = '⚠️ حان موعد تغيير الزيت!';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+        barEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+        return { level: 'danger', text: `🛢️ الزيت والفلاتر: تجاوز العمر الافتراضي بـ ${Math.abs(remaining).toLocaleString('en-US')} كم` };
+      } else if (ratio >= 80) {
+        remainingEl.textContent = `${remaining.toLocaleString('en-US')} كم`;
+        badgeEl.textContent = '⏳ اقترب موعد التغيير';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+        barEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+        return { level: 'warn', text: `🛢️ الزيت والفلاتر: متبقي ${remaining.toLocaleString('en-US')} كم فقط` };
+      }
+
+      remainingEl.textContent = `${remaining.toLocaleString('en-US')} كم`;
+      badgeEl.textContent = '✅ الحالة ممتازة';
+      badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      barEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+      return null;
+    }
+
+    function computeItemMaintenance(car, categoryId, ruleString, prefix, displayTitle) {
+      const [kmLimitStr, yearsLimitStr] = (ruleString || '40000|2').split('|');
+      const kmLimit = parseInt(kmLimitStr, 10) || 40000;
+      const yearsLimit = parseInt(yearsLimitStr, 10) || 2;
+
+      const entries = car.expenses
+        .filter((e) => e.category === categoryId)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const allOdometer = car.expenses
+        .filter((e) => Number(e.odometer) > 0)
+        .map((e) => Number(e.odometer));
+
+      const subtitleEl = document.getElementById(`${prefix}Subtitle`);
+      const lastDateEl = document.getElementById(`${prefix}LastDate`);
+      const nextDateEl = document.getElementById(`${prefix}NextDate`);
+      const remKmEl = document.getElementById(`${prefix}RemainingKm`);
+      const barEl = document.getElementById(`${prefix}ProgressBar`);
+      const pctEl = document.getElementById(`${prefix}WearPct`);
+      const badgeEl = document.getElementById(`${prefix}StatusBadge`);
+
+      if (entries.length === 0) {
+        subtitleEl.textContent = `أضف مصروف "${displayTitle}" مع التاريخ والعداد لمتابعة عمره الافتراضي`;
+        lastDateEl.textContent = '—';
+        nextDateEl.textContent = '—';
+        remKmEl.textContent = '—';
+        pctEl.textContent = '0%';
+        barEl.style.width = '0%';
+        barEl.className = 'h-full bg-slate-400 rounded-full transition-all duration-300';
+        badgeEl.textContent = 'بانتظار تسجيل';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+        return null;
+      }
+
+      const latest = entries[0];
+      const nextDateISO = addYearsISO(latest.date, yearsLimit);
+      lastDateEl.textContent = latest.date;
+      nextDateEl.textContent = nextDateISO;
+
+      const todayISO = getTodayISO();
+      const [y1, m1, d1] = latest.date.split('-').map(Number);
+      const [y2, m2, d2] = nextDateISO.split('-').map(Number);
+      const [yt, mt, dt] = todayISO.split('-').map(Number);
+      const tStart = new Date(y1, m1 - 1, d1).getTime();
+      const tEnd = new Date(y2, m2 - 1, d2).getTime();
+      const tNow = new Date(yt, mt - 1, dt).getTime();
+      const dateRatio = tEnd > tStart ? Math.max(0, Math.round(((tNow - tStart) / (tEnd - tStart)) * 100)) : 0;
+
+      let kmRatio = 0;
+      let remKmText = '';
+      if (Number(latest.odometer) > 0 && allOdometer.length > 0) {
+        const maxOdo = Math.max(...allOdometer);
+        const driven = Math.max(0, maxOdo - Number(latest.odometer));
+        const remKm = kmLimit - driven;
+        kmRatio = Math.round((driven / kmLimit) * 100);
+        remKmText = remKm > 0
+          ? `${remKm.toLocaleString('en-US')} كم`
+          : `تجاوز بـ ${Math.abs(remKm).toLocaleString('en-US')} كم`;
+        remKmEl.textContent = remKmText;
+        subtitleEl.textContent = `عند عداد ${Number(latest.odometer).toLocaleString('en-US')} كم • ${latest.note ? latest.note : displayTitle}`;
+      } else {
+        remKmEl.textContent = 'سجّل قراءة العداد';
+        subtitleEl.textContent = latest.note ? latest.note : `تم التغيير بتاريخ ${latest.date}`;
+      }
+
+      const maxRatio = Math.min(100, Math.max(dateRatio, kmRatio));
+      pctEl.textContent = `${maxRatio}%`;
+      barEl.style.width = `${maxRatio}%`;
+
+      if (dateRatio >= 100 || kmRatio >= 100) {
+        badgeEl.textContent = '⚠️ انتهى العمر الافتراضي!';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+        barEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+        return { level: 'danger', text: `${displayTitle}: تجاوز العمر الافتراضي (${remKmText || nextDateISO})` };
+      } else if (dateRatio >= 80 || kmRatio >= 80) {
+        badgeEl.textContent = '⏳ اقترب انتهاء العمر';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+        barEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+        return { level: 'warn', text: `${displayTitle}: استُهلك ${maxRatio}% من العمر الافتراضي` };
+      }
+
+      badgeEl.textContent = '✅ الحالة ممتازة';
+      badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      barEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+      return null;
+    }
+
+    function computeLicenseMaintenance(car) {
+      const yearsLimit = parseInt(car.licenseYears, 10) || 1;
+      licenseIntervalSelect.value = String(yearsLimit);
+
+      const entries = car.expenses
+        .filter((e) => e.category === 'تراخيص وتأمين')
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const subtitleEl = document.getElementById('licenseSubtitle');
+      const lastDateEl = document.getElementById('licenseLastDate');
+      const nextDateEl = document.getElementById('licenseNextDate');
+      const remDaysEl = document.getElementById('licenseRemainingDays');
+      const barEl = document.getElementById('licenseProgressBar');
+      const badgeEl = document.getElementById('licenseStatusBadge');
+
+      if (entries.length === 0) {
+        subtitleEl.textContent = 'أضف مصروف "تراخيص وتأمين" لمتابعة موعد التجديد';
+        lastDateEl.textContent = '—';
+        nextDateEl.textContent = '—';
+        remDaysEl.textContent = '—';
+        barEl.style.width = '0%';
+        barEl.className = 'h-full bg-slate-400 rounded-full transition-all duration-300';
+        badgeEl.textContent = 'بانتظار تسجيل';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+        return null;
+      }
+
+      const latest = entries[0];
+      const nextDateISO = addYearsISO(latest.date, yearsLimit);
+      lastDateEl.textContent = latest.date;
+      nextDateEl.textContent = nextDateISO;
+      subtitleEl.textContent = latest.note ? latest.note : `تم التجديد بتاريخ ${latest.date}`;
+
+      const todayISO = getTodayISO();
+      const [y1, m1, d1] = latest.date.split('-').map(Number);
+      const [y2, m2, d2] = nextDateISO.split('-').map(Number);
+      const [yt, mt, dt] = todayISO.split('-').map(Number);
+      const tStart = new Date(y1, m1 - 1, d1).getTime();
+      const tEnd = new Date(y2, m2 - 1, d2).getTime();
+      const tNow = new Date(yt, mt - 1, dt).getTime();
+
+      const daysLeft = Math.ceil((tEnd - tNow) / (1000 * 60 * 60 * 24));
+      const ratio = tEnd > tStart ? Math.min(100, Math.max(0, Math.round(((tNow - tStart) / (tEnd - tStart)) * 100))) : 100;
+      barEl.style.width = `${ratio}%`;
+
+      if (daysLeft <= 0) {
+        remDaysEl.textContent = `منتهية منذ ${Math.abs(daysLeft)} يوم`;
+        badgeEl.textContent = '⚠️ انتهت الصلاحية — جدّد فورًا!';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+        barEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+        return { level: 'danger', text: `📄 التراخيص والتأمين: منتهية منذ ${Math.abs(daysLeft)} يوم` };
+      } else if (daysLeft <= 30) {
+        remDaysEl.textContent = `${daysLeft} يوم`;
+        badgeEl.textContent = '⏳ اقترب موعد التجديد';
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+        barEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+        return { level: 'warn', text: `📄 التراخيص والتأمين: متبقي ${daysLeft} يوم على الانتهاء` };
+      }
+
+      remDaysEl.textContent = `${daysLeft} يوم`;
+      badgeEl.textContent = '✅ سارية';
+      badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      barEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+      return null;
+    }
+
+    function renderAlertsBanner(alerts) {
+      const banner = document.getElementById('alertsBanner');
+      const activeAlerts = alerts.filter(Boolean);
+      if (activeAlerts.length === 0) {
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+        return;
+      }
+
+      const hasDanger = activeAlerts.some((a) => a.level === 'danger');
+      banner.className = hasDanger
+        ? 'rounded-2xl border p-4 sm:p-5 space-y-2 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800'
+        : 'rounded-2xl border p-4 sm:p-5 space-y-2 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800';
+
+      const titleColor = hasDanger ? 'text-rose-900 dark:text-rose-200' : 'text-amber-900 dark:text-amber-200';
+      banner.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold ${titleColor}">🔔 تنبيهات الصيانة والعمر الافتراضي (${activeAlerts.length})</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${activeAlerts.map((a) => `
+            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold ${
+              a.level === 'danger'
+                ? 'bg-rose-100 dark:bg-rose-900/60 text-rose-900 dark:text-rose-100 border border-rose-200 dark:border-rose-700'
+                : 'bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-100 border border-amber-200 dark:border-amber-700'
+            }">${escapeHtml(a.text)}</span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function getPeriodBounds(anchorISO, period) {
+      const [y, m, d] = anchorISO.split('-').map(Number);
+      const anchor = new Date(y, m - 1, d);
+
+      if (period === 'weekly') {
+        const dayOfWeek = anchor.getDay();
+        const diffToSat = (dayOfWeek + 1) % 7;
+        const start = new Date(anchor);
+        start.setDate(anchor.getDate() - diffToSat);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        const toISO = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        return { startISO: toISO(start), endISO: toISO(end), label: `من ${toISO(start)} إلى ${toISO(end)}` };
+      }
+
+      if (period === 'monthly') {
+        const lastDay = new Date(y, m, 0).getDate();
+        const mm = String(m).padStart(2, '0');
+        return { startISO: `${y}-${mm}-01`, endISO: `${y}-${mm}-${String(lastDay).padStart(2, '0')}`, label: `شهر ${mm} / ${y}` };
+      }
+
+      return { startISO: `${y}-01-01`, endISO: `${y}-12-31`, label: `سنة ${y}` };
+    }
+
+    function updateChart(categorySums, periodTotal) {
+      const canvas = document.getElementById('categoryChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const textColor = isDarkMode ? '#cbd5e1' : '#334155';
+      const borderColor = isDarkMode ? '#0f172a' : '#ffffff';
+      const labels = CATEGORIES.map((c) => c.label);
+      const data = periodTotal > 0 ? categorySums : [1];
+      const colors = periodTotal > 0 ? CATEGORIES.map((c) => c.color) : [isDarkMode ? '#334155' : '#e2e8f0'];
+
+      if (categoryChartInstance) {
+        categoryChartInstance.data.labels = periodTotal > 0 ? labels : ['لا توجد مصروفات'];
+        categoryChartInstance.data.datasets[0].data = data;
+        categoryChartInstance.data.datasets[0].backgroundColor = colors;
+        categoryChartInstance.data.datasets[0].borderColor = borderColor;
+        categoryChartInstance.options.plugins.legend.labels.color = textColor;
+        categoryChartInstance.update();
+        return;
+      }
+
+      categoryChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: periodTotal > 0 ? labels : ['لا توجد مصروفات'],
+          datasets: [{ data, backgroundColor: colors, borderWidth: 2, borderColor }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: textColor, font: { family: 'Cairo', size: 10, weight: 'bold' }, boxWidth: 10, padding: 8 }
+            }
+          }
+        }
+      });
+    }
+
+    function updateMonthlyBarChart(expenses, year) {
+      const canvas = document.getElementById('monthlyBarChart');
+      document.getElementById('barChartYear').textContent = String(year);
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const textColor = isDarkMode ? '#cbd5e1' : '#475569';
+      const gridColor = isDarkMode ? 'rgba(148, 163, 184, 0.15)' : 'rgba(148, 163, 184, 0.25)';
+
+      const monthlyTotals = Array(12).fill(0);
+      expenses.forEach((item) => {
+        if (!item.date) return;
+        const [y, m] = item.date.split('-').map(Number);
+        if (y === year && m >= 1 && m <= 12) {
+          monthlyTotals[m - 1] += Number(item.amount) || 0;
+        }
+      });
+
+      if (monthlyBarChartInstance) {
+        monthlyBarChartInstance.data.datasets[0].data = monthlyTotals;
+        monthlyBarChartInstance.options.scales.y.ticks.color = textColor;
+        monthlyBarChartInstance.options.scales.x.ticks.color = textColor;
+        monthlyBarChartInstance.options.scales.y.grid.color = gridColor;
+        monthlyBarChartInstance.options.scales.x.grid.color = gridColor;
+        monthlyBarChartInstance.update();
+        return;
+      }
+
+      monthlyBarChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ARABIC_MONTHS,
+          datasets: [{ label: 'إجمالي المصروفات (ج.م)', data: monthlyTotals, backgroundColor: '#4f46e5', borderRadius: 6 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, font: { family: 'Cairo', size: 11 } } },
+            x: { grid: { color: gridColor }, ticks: { color: textColor, font: { family: 'Cairo', size: 11, weight: 'bold' } } }
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderCarSelector();
+      const car = getActiveCar();
+      const expenses = car.expenses;
+
+      const allTime = expenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+      document.getElementById('allTimeTotal').textContent = formatCurrency(allTime);
+
+      computeFuelMetrics(expenses);
+
+      car.beltsRule = car.beltsRule || '40000|2';
+      car.tiresRule = car.tiresRule || '50000|3';
+      car.partsRule = car.partsRule || '30000|2';
+      car.licenseYears = car.licenseYears || 1;
+      beltsIntervalSelect.value = car.beltsRule;
+      tiresIntervalSelect.value = car.tiresRule;
+      partsIntervalSelect.value = car.partsRule;
+
+      const alerts = [
+        computeOilMaintenance(car),
+        computeItemMaintenance(car, 'السيور', car.beltsRule, 'belts', '⚙️ السيور والفرامل'),
+        computeItemMaintenance(car, 'الإطارات', car.tiresRule, 'tires', '🛞 الإطارات والبطارية'),
+        computeItemMaintenance(car, 'قطع غيار', car.partsRule, 'parts', '🔧 قطع الغيار'),
+        computeLicenseMaintenance(car)
+      ];
+      renderAlertsBanner(alerts);
+
+      document.querySelectorAll('.period-tab').forEach((btn) => {
+        const isActive = btn.dataset.period === activePeriod;
+        btn.className = isActive
+          ? 'period-tab px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition cursor-pointer bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+          : 'period-tab px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      const anchorISO = reportAnchorDateInput.value || getTodayISO();
+      const anchorYear = parseInt(anchorISO.split('-')[0], 10) || new Date().getFullYear();
+      const bounds = getPeriodBounds(anchorISO, activePeriod);
+      document.getElementById('periodRangeLabel').textContent = bounds.label;
+
+      const periodItems = expenses.filter((item) => item.date >= bounds.startISO && item.date <= bounds.endISO);
+      const periodTotal = periodItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+      const periodTitles = {
+        weekly: 'إجمالي التكلفة الأسبوعية',
+        monthly: 'إجمالي التكلفة الشهرية',
+        yearly: 'إجمالي التكلفة السنوية'
+      };
+      document.getElementById('periodSummaryTitle').textContent = periodTitles[activePeriod];
+      document.getElementById('periodTotal').textContent = formatCurrency(periodTotal);
+      document.getElementById('periodCount').textContent = String(periodItems.length);
+
+      const categorySums = CATEGORIES.map((cat) =>
+        periodItems
+          .filter((item) => item.category === cat.id)
+          .reduce((acc, item) => acc + (Number(item.amount) || 0), 0)
+      );
+
+      updateChart(categorySums, periodTotal);
+      updateMonthlyBarChart(expenses, anchorYear);
+
+      const breakdownEl = document.getElementById('categoryBreakdown');
+      breakdownEl.innerHTML = CATEGORIES.map((cat, idx) => {
+        const sum = categorySums[idx];
+        const pct = periodTotal > 0 ? Math.round((sum / periodTotal) * 100) : 0;
+        return `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-2.5 bg-slate-50/70 dark:bg-slate-800/60">
+            <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
+              <span>${cat.icon}</span>
+              <span class="truncate">${cat.label}</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">${formatCurrency(sum)}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${pct}% من الفترة</div>
+          </div>
+        `;
+      }).join('');
+
+      const q = searchQuery.trim().toLowerCase();
+      const filteredList = expenses
+        .filter((item) => {
+          const catMatch = activeFilterCategory === 'all' || item.category === activeFilterCategory;
+          const qMatch = !q ||
+            (item.note && item.note.toLowerCase().includes(q)) ||
+            (item.date && item.date.includes(q)) ||
+            (item.category && item.category.toLowerCase().includes(q));
+          return catMatch && qMatch;
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      document.getElementById('listCount').textContent = String(filteredList.length);
+      const listEl = document.getElementById('expenseList');
+
+      if (filteredList.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-10 text-center text-slate-400 text-sm">
+            لا توجد مصروفات مطابقة للبحث أو البند المختار.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filteredList.map((item) => {
+        const cat = CATEGORIES.find((c) => c.id === item.category) || CATEGORIES[4];
+        const safeNote = item.note ? escapeHtml(item.note) : 'بدون ملاحظة';
+        const extras = [];
+        if (Number(item.odometer) > 0) extras.push(`عداد: ${Number(item.odometer).toLocaleString('en-US')} كم`);
+        if (Number(item.liters) > 0) extras.push(`${item.liters} لتر`);
+        const extraHtml = extras.length
+          ? `<span class="text-xs text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">${extras.join(' • ')}</span>`
+          : '';
+
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${cat.badge}">
+                  ${cat.icon} ${cat.label}
+                </span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${item.date}</span>
+                ${extraHtml}
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 mt-1 truncate">${safeNote}</p>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+              <span class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${formatCurrency(item.amount)}</span>
+              <button type="button" data-edit-id="${item.id}"
+                class="no-print text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                تعديل
+              </button>
+              <button type="button" data-delete-id="${item.id}"
+                class="no-print text-xs font-semibold text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                حذف
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportToCSV() {
+      const car = getActiveCar();
+      if (car.expenses.length === 0) {
+        showToast('لا توجد بيانات لتصديرها');
+        return;
+      }
+      const headers = ['السيارة', 'التاريخ', 'البند', 'التكلفة (ج.م)', 'قراءة العداد (كم)', 'عدد اللترات', 'التفاصيل'];
+      const rows = [...car.expenses]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map((item) => [
+          `"${String(car.name).replace(/"/g, '""')}"`,
+          item.date,
+          item.category,
+          item.amount,
+          item.odometer ?? '',
+          item.liters ?? '',
+          `"${String(item.note || '').replace(/"/g, '""')}"`
+        ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `car_expenses_${getTodayISO()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف CSV بنجاح');
+    }
+
+    // Event Listeners
+    const todayISO = getTodayISO();
+    expenseDateInput.value = todayISO;
+    reportAnchorDateInput.value = todayISO;
+    toggleFuelFields();
+
+    themeToggleBtn.addEventListener('click', () => {
+      isDarkMode = !isDarkMode;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light');
+      } catch (e) {}
+      
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    renderAll();
+    });
+
+    quickPresetsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-preset]');
+      if (!btn) return;
+      expenseNoteInput.value = btn.dataset.preset;
+      expenseAmountInput.focus();
+    });
+
+    carSelect.addEventListener('change', (e) => {
+      appState.activeCarId = e.target.value;
+      saveAppState();
+      setEditMode(null);
+      renderAll();
+    });
+
+    openAddCarBtn.addEventListener('click', () => {
+      newCarNameInput.value = '';
+      addCarModal.classList.remove('hidden');
+      newCarNameInput.focus();
+    });
+
+    function closeCarModal() {
+      addCarModal.classList.add('hidden');
+    }
+    closeCarModalBtn.addEventListener('click', closeCarModal);
+    cancelCarModalBtn.addEventListener('click', closeCarModal);
+
+    addCarForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = newCarNameInput.value.trim();
+      if (!name) return;
+      const newCar = {
+        id: 'car-' + Date.now(),
+        name,
+        oilIntervalKm: 5000,
+        beltsRule: '40000|2',
+        tiresRule: '50000|3',
+        partsRule: '30000|2',
+        licenseYears: 1,
+        expenses: []
+      };
+      appState.cars.push(newCar);
+      appState.activeCarId = newCar.id;
+      saveAppState();
+      closeCarModal();
+      setEditMode(null);
+      renderAll();
+      showToast(`تمت إضافة "${name}" بنجاح`);
+    });
+
+    deleteCarBtn.addEventListener('click', () => {
+      if (appState.cars.length <= 1) { showToast('لا يمكن حذف السيارة الوحيدة'); return; }
+      const carToDelete = getActiveCar();
+      if (!window.confirm(`هل أنت متأكد من حذف السيارة «${carToDelete.name}» وكل بياناتها؟ لا يمكن التراجع عن الحذف.`)) return;
+      const car = carToDelete;
+      appState.cars = appState.cars.filter((c) => c.id !== car.id);
+      appState.activeCarId = appState.cars[0].id;
+      saveAppState();
+      setEditMode(null);
+      renderAll();
+      showToast(`تم حذف "${car.name}"`);
+    });
+backupJsonBtn.addEventListener('click', () => {
+      if (window.MyCarNative && typeof MyCarNative.saveBackup === 'function') {
+        MyCarNative.saveBackup(JSON.stringify(appState, null, 2));
+        return;
+      }
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `car_tracker_backup_${getTodayISO()}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل النسخة الاحتياطية (JSON)');
+    });
+
+    restoreJsonInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          if (!window.confirm('سيتم استبدال بيانات التطبيق الحالية بالنسخة المختارة. هل تريد المتابعة؟')) return;
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
+            appState = parsed;
+            saveAppState();
+            setEditMode(null);
+            renderAll();
+            showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+          } else {
+            showToast('ملف النسخة الاحتياطية غير صالح');
+          }
+        } catch (err) {
+          showToast('تعذر قراءة ملف JSON');
+        }
+      };
+      reader.readAsText(file);
+      restoreJsonInput.value = '';
+    });
+
+    expenseCategoryInput.addEventListener('change', toggleFuelFields);
+
+    oilIntervalSelect.addEventListener('change', (e) => {
+      const car = getActiveCar();
+      car.oilIntervalKm = parseInt(e.target.value, 10) || 5000;
+      saveAppState();
+      renderAll();
+      showToast(`تم ضبط دورة تغيير الزيت كل ${car.oilIntervalKm.toLocaleString('en-US')} كم`);
+    });
+
+    beltsIntervalSelect.addEventListener('change', (e) => {
+      const car = getActiveCar();
+      car.beltsRule = e.target.value;
+      saveAppState();
+      renderAll();
+      showToast('تم تحديث العمر الافتراضي للسيور والفرامل');
+    });
+
+    tiresIntervalSelect.addEventListener('change', (e) => {
+      const car = getActiveCar();
+      car.tiresRule = e.target.value;
+      saveAppState();
+      renderAll();
+      showToast('تم تحديث العمر الافتراضي للإطارات والبطارية');
+    });
+
+    partsIntervalSelect.addEventListener('change', (e) => {
+      const car = getActiveCar();
+      car.partsRule = e.target.value;
+      saveAppState();
+      renderAll();
+      showToast('تم تحديث العمر الافتراضي لقطع الغيار');
+    });
+
+    licenseIntervalSelect.addEventListener('change', (e) => {
+      const car = getActiveCar();
+      car.licenseYears = parseInt(e.target.value, 10) || 1;
+      saveAppState();
+      renderAll();
+      showToast('تم تحديث دورة تجديد التراخيص والتأمين');
+    });
+
+    cancelEditBtn.addEventListener('click', () => {
+      setEditMode(null);
+      showToast('تم إلغاء التعديل');
+    });
+
+    expenseForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const car = getActiveCar();
+      const date = expenseDateInput.value;
+      const category = expenseCategoryInput.value;
+      const amount = parseFloat(expenseAmountInput.value);
+      const odometer = parseFloat(expenseOdometerInput.value);
+      const liters = parseFloat(expenseLitersInput.value);
+      const note = expenseNoteInput.value.trim();
+
+      if (!date || isNaN(amount) || amount <= 0) {
+        showToast('يرجى إدخال تاريخ وتكلفة صحيحة');
+        return;
+      }
+
+      const payload = {
+        date,
+        category,
+        amount,
+        odometer: !isNaN(odometer) && odometer > 0 ? odometer : null,
+        liters: category === 'بنزين' && !isNaN(liters) && liters > 0 ? liters : null,
+        note
+      };
+
+      if (editingId) {
+        car.expenses = car.expenses.map((item) => (item.id === editingId ? { ...item, ...payload } : item));
+        setEditMode(null);
+        showToast('تم تحديث المصروف بنجاح');
+      } else {
+        car.expenses.push({
+          id: 'exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          ...payload
+        });
+        expenseAmountInput.value = '';
+        expenseOdometerInput.value = '';
+        expenseLitersInput.value = '';
+        expenseNoteInput.value = '';
+        showToast('تمت إضافة المصروف بنجاح');
+      }
+
+      saveAppState();
+      reportAnchorDateInput.value = date;
+      renderAll();
+    });
+
+    document.querySelectorAll('.period-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePeriod = btn.dataset.period;
+        renderAll();
+      });
+    });
+
+    reportAnchorDateInput.addEventListener('change', renderAll);
+
+    filterCategorySelect.addEventListener('change', (e) => {
+      activeFilterCategory = e.target.value;
+      renderAll();
+    });
+
+    searchQueryInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    exportCsvBtn.addEventListener('click', exportToCSV);
+
+    document.getElementById('expenseList').addEventListener('click', (e) => {
+      const car = getActiveCar();
+      const editBtn = e.target.closest('[data-edit-id]');
+      if (editBtn) {
+        const item = car.expenses.find((x) => x.id === editBtn.dataset.editId);
+        if (item) setEditMode(item);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-delete-id]');
+      if (delBtn) {
+        if (!window.confirm('هل أنت متأكد من حذف هذا المصروف؟')) return;
+        const id = delBtn.dataset.deleteId;
+        if (editingId === id) setEditMode(null);
+        car.expenses = car.expenses.filter((item) => item.id !== id);
+        saveAppState();
+        renderAll();
+        showToast('تم حذف المصروف');
+      }
+    });
+
+    resetSampleBtn.addEventListener('click', () => {
+      const car = getActiveCar();
+      setEditMode(null);
+      car.expenses = getSampleExpenses();
+      saveAppState();
+      reportAnchorDateInput.value = getTodayISO();
+      renderAll();
+      showToast('تمت استعادة الأمثلة التجريبية');
+    });
+
+    // App page navigation
+    const pageNavButtons = document.querySelectorAll('[data-page-target]');
+    const appPages = document.querySelectorAll('[data-app-page]');
+    function showAppPage(pageName) {
+      appPages.forEach((page) => {
+        const active = page.dataset.appPage === pageName;
+        page.hidden = !active;
+        page.classList.toggle('is-active', active);
+      });
+      pageNavButtons.forEach((button) => {
+        const active = button.dataset.pageTarget === pageName;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-current', active ? 'page' : 'false');
+      });
+      window.setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+    }
+    pageNavButtons.forEach((button) => {
+      button.addEventListener('click', () => showAppPage(button.dataset.pageTarget));
+    });
+    showAppPage('home');
+
+    // Extra tools are deliberately additive; expense/report calculations above remain untouched.
+    document.querySelectorAll('.app-page').forEach((page) => {
+      const footer = document.createElement('footer'); footer.className = 'mycar-footer'; footer.textContent = 'دعوة حلوة لأبي'; page.appendChild(footer);
+    });
+    let gpsWatch = null;
+    let speedAlarmActive = false;
+    let speedAudioContext = null;
+    function speedBeep(){ try { const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; speedAudioContext=speedAudioContext||new AC(); if(speedAudioContext.state==='suspended') speedAudioContext.resume(); const osc=speedAudioContext.createOscillator(); const gain=speedAudioContext.createGain(); osc.type='square'; osc.frequency.value=1050; gain.gain.value=0.12; osc.connect(gain); gain.connect(speedAudioContext.destination); osc.start(); osc.stop(speedAudioContext.currentTime+0.22); } catch(e){} }
+    const gpsStatus = document.getElementById('gpsStatus');
+    document.getElementById('gpsStart').addEventListener('click', () => {
+      if (!navigator.geolocation) { gpsStatus.textContent = 'خدمة تحديد الموقع غير مدعومة.'; return; }
+      gpsStatus.textContent = 'جارٍ تحديد الموقع...';
+      if(window.MyCarNative) MyCarNative.keepScreenOn(true);
+      if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch);
+      gpsWatch = navigator.geolocation.watchPosition(pos => {
+        const speed = pos.coords.speed;
+        const speedKmh = speed == null ? 0 : Math.max(0, speed * 3.6);
+        document.getElementById('gpsSpeed').textContent = speedKmh.toFixed(0);
+        if(speedKmh > 60 && !speedAlarmActive){ speedAlarmActive=true; speedBeep(); gpsStatus.textContent='⚠️ تنبيه: السرعة تجاوزت 60 كم/س'; } else if(speedKmh <= 60) { speedAlarmActive=false; }
+        gpsStatus.textContent = 'GPS يعمل — دقة تقريبية ' + Math.round(pos.coords.accuracy) + ' متر';
+      }, err => { gpsStatus.textContent = 'تعذر تحديد الموقع: ' + err.message; }, {enableHighAccuracy:true, maximumAge:1000, timeout:15000});
+    });
+    document.getElementById('gpsStop').addEventListener('click', () => { if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch=null; speedAlarmActive=false; if(window.MyCarNative) MyCarNative.keepScreenOn(false); gpsStatus.textContent='تم إيقاف GPS'; });
+    document.getElementById('openNavigation').addEventListener('click', () => {
+      const dest=document.getElementById('destinationInput').value.trim(); if(!dest){showToast('اكتب وجهتك أولاً');return;}
+      if(window.MyCarNative) MyCarNative.keepScreenOn(true);
+      window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=driving','_blank');
+    });
+    const contactsKey='mycar_emergency_contacts_v1';
+    const getContacts=()=>{try{return JSON.parse(localStorage.getItem(contactsKey)||'[]')}catch{return []}};
+    function drawContacts(){const list=document.getElementById('emergencyList');list.innerHTML='';getContacts().forEach((c,i)=>{const row=document.createElement('div');row.className='flex items-center justify-between gap-2 rounded-xl p-3';row.style.background='#24221c';row.innerHTML='<div><b></b><div class="text-sm mycar-muted"></div></div><div class="flex gap-2"><a class="mycar-gold-btn" href="tel:'+encodeURIComponent(c.phone)+'">اتصال</a><button class="mycar-gold-btn" data-remove="'+i+'" style="background:#46302b;color:#fff">حذف</button></div>';row.querySelector('b').textContent=c.name;row.querySelector('.mycar-muted').textContent=c.phone;list.appendChild(row)});}
+    document.getElementById('saveEmergency').addEventListener('click',()=>{const name=document.getElementById('emergencyName').value.trim(),phone=document.getElementById('emergencyPhone').value.trim();if(!name||!phone){showToast('اكتب الاسم والرقم');return;}const a=getContacts();a.push({name,phone});localStorage.setItem(contactsKey,JSON.stringify(a));document.getElementById('emergencyName').value='';document.getElementById('emergencyPhone').value='';drawContacts();});
+    document.getElementById('emergencyList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;if(!window.confirm('هل أنت متأكد من حذف جهة الاتصال؟'))return;const a=getContacts();a.splice(Number(b.dataset.remove),1);localStorage.setItem(contactsKey,JSON.stringify(a));drawContacts();}); drawContacts();
+    const dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('MyCarLocalDocs',1);req.onupgradeneeded=()=>req.result.createObjectStore('docs',{keyPath:'id',autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+    async function renderDocs(){const db=await dbPromise;const tx=db.transaction('docs','readonly');const req=tx.objectStore('docs').getAll();req.onsuccess=()=>{const box=document.getElementById('documentList');box.innerHTML='';req.result.forEach(d=>{const el=document.createElement('div');el.className='rounded-xl p-3 flex justify-between items-center gap-2';el.style.background='#24221c';const info=document.createElement('span');info.textContent=d.title+' — '+d.name;const a=document.createElement('button');a.className='mycar-gold-btn';a.textContent='فتح';a.addEventListener('click',async()=>{try{if(!window.MyCarNative||!MyCarNative.openDocument){const u=URL.createObjectURL(d.blob);window.open(u,'_blank');return;}const bytes=new Uint8Array(await d.blob.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);MyCarNative.openDocument(btoa(binary),d.type||'application/octet-stream',d.name);}catch(err){showToast('تعذر فتح المستند');}});el.append(info,a);box.appendChild(el);});};}
+    document.getElementById('saveDocuments').addEventListener('click',async()=>{const files=[...document.getElementById('documentFiles').files];if(!files.length){showToast('اختر مستندًا أولاً');return;}const title=document.getElementById('documentTitle').value.trim()||'مستند السيارة';const db=await dbPromise;const tx=db.transaction('docs','readwrite');files.forEach(f=>tx.objectStore('docs').add({title,name:f.name,type:f.type,blob:f,createdAt:Date.now()}));tx.oncomplete=()=>{showToast('تم الحفظ محليًا على الجهاز');renderDocs();};}); renderDocs();
+    const pinKey='mycar_local_pin_v1';
+    document.getElementById('setPin').addEventListener('click',()=>{const pin=document.getElementById('pinInput').value;if(!/^\d{4,8}$/.test(pin)){showToast('PIN لازم يكون من 4 إلى 8 أرقام');return;}localStorage.setItem(pinKey,pin);document.getElementById('pinStatus').textContent='تم حفظ PIN محليًا. تذكّر أنه ليس تشفيرًا للبيانات.';document.getElementById('pinInput').value='';});
+    const pinGate=document.getElementById('pinGate');
+    function showPinGate(){pinGate.classList.remove('hidden');pinGate.classList.add('flex');document.getElementById('unlockPinInput').value='';document.getElementById('unlockError').textContent='';if(localStorage.getItem(biometricKey)==='1'&&window.MyCarNative&&MyCarNative.authenticateBiometric){MyCarNative.authenticateBiometric();}}
+    function hidePinGate(){pinGate.classList.add('hidden');pinGate.classList.remove('flex');}
+    document.getElementById('unlockPinBtn').addEventListener('click',()=>{if(document.getElementById('unlockPinInput').value===localStorage.getItem(pinKey)){hidePinGate();}else{document.getElementById('unlockError').textContent='رقم PIN غير صحيح';}});
+    document.getElementById('unlockPinInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlockPinBtn').click();});
+
+    const biometricKey='mycar_biometric_enabled';
+    document.getElementById('enableBiometric').addEventListener('click',()=>{
+      if(!localStorage.getItem(pinKey)){showToast('احفظ PIN أولاً');return;}
+      if(!window.MyCarNative||!MyCarNative.authenticateBiometric){showToast('البصمة تحتاج نسخة Android الأصلية');return;}
+      localStorage.setItem(biometricKey,'1');
+      document.getElementById('pinStatus').textContent='تم تفعيل طلب البصمة عند فتح القفل.';
+      MyCarNative.authenticateBiometric();
+    });
+    window.onMyCarBiometricResult=(ok)=>{if(ok){hidePinGate();}else{document.getElementById('unlockError').textContent='لم يتم التحقق من البصمة؛ يمكنك استخدام PIN.';}};
+    document.getElementById('lockNow').addEventListener('click',()=>{if(!localStorage.getItem(pinKey)){showToast('أنشئ PIN أولاً');return;}showPinGate();});
+    if(localStorage.getItem(pinKey)) showPinGate();
+    renderAll();
+  </script>
+</body>
+</html>
