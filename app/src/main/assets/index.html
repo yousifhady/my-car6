@@ -109,6 +109,23 @@
     @media (max-width:640px) { body { background-attachment:scroll !important; background-position:center top !important; } }
 
 
+
+    .mycar-remembrance-bar {
+      position:fixed; left:0; right:0; bottom:0; z-index:9999;
+      min-height:48px; display:flex; align-items:center; justify-content:center;
+      padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(8,10,13,.94); color:#f1cf78;
+      border-top:1px solid rgba(227,196,119,.72);
+      box-shadow:0 -5px 22px rgba(0,0,0,.25);
+      font-weight:900; font-size:16px; text-align:center;
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    }
+    html:not(.dark) .mycar-remembrance-bar {
+      background:rgba(255,255,255,.96); color:#795719;
+      border-top-color:rgba(139,106,44,.45);
+    }
+    body { padding-bottom:72px !important; }
+
     /* Theme-only correction: preserve the existing layout and car artwork. */
     html:not(.dark) body {
       background-color:#f4f5f7 !important;
@@ -1705,9 +1722,20 @@ backupJsonBtn.addEventListener('click', () => {
     showAppPage('home');
 
     // Extra tools are deliberately additive; expense/report calculations above remain untouched.
-    document.querySelectorAll('.app-page').forEach((page) => {
-      const footer = document.createElement('footer'); footer.className = 'mycar-footer'; footer.textContent = 'دعوة حلوة لأبي'; page.appendChild(footer);
-    });
+    // Fixed rotating remembrance bar, visible on every app page.
+    const remembrancePhrases = ['سبحان الله', 'الحمد لله', 'الله أكبر', 'أستغفر الله'];
+    const remembranceBar = document.createElement('div');
+    remembranceBar.id = 'remembranceBar';
+    remembranceBar.className = 'mycar-remembrance-bar';
+    remembranceBar.setAttribute('role', 'status');
+    remembranceBar.setAttribute('aria-live', 'polite');
+    remembranceBar.textContent = remembrancePhrases[0];
+    document.body.appendChild(remembranceBar);
+    let remembranceIndex = 0;
+    window.setInterval(() => {
+      remembranceIndex = (remembranceIndex + 1) % remembrancePhrases.length;
+      remembranceBar.textContent = remembrancePhrases[remembranceIndex];
+    }, 5000);
     let gpsWatch = null;
     let speedAlarmActive = false;
     let speedAlarmTimer = null;
