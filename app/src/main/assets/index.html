@@ -17,7 +17,7 @@
   </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@700&display=swap');
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
     }
@@ -119,7 +119,15 @@
       box-shadow:0 -5px 22px rgba(0,0,0,.25);
       font-weight:900; font-size:16px; text-align:center;
       backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      transition:font-size .2s ease, color .2s ease;
     }
+    .mycar-remembrance-bar.verse {
+      font-family:'Amiri',serif; font-size:20px; font-weight:700; line-height:1.65;
+      letter-spacing:0; padding-left:10px; padding-right:10px;
+      text-shadow:0 1px 0 rgba(214,173,85,.22);
+      border-top:2px double rgba(214,173,85,.85);
+    }
+    @media (max-width:420px) { .mycar-remembrance-bar.verse { font-size:16px; } }
     html:not(.dark) .mycar-remembrance-bar {
       background:rgba(255,255,255,.96); color:#795719;
       border-top-color:rgba(139,106,44,.45);
@@ -1723,7 +1731,7 @@ backupJsonBtn.addEventListener('click', () => {
 
     // Extra tools are deliberately additive; expense/report calculations above remain untouched.
     // Fixed rotating remembrance bar, visible on every app page.
-    const remembrancePhrases = ['سبحان الله', 'الحمد لله', 'لا إله إلا الله', 'الله أكبر'];
+    const remembrancePhrases = ['سبحان الله', 'الحمد لله', 'لا إله إلا الله', 'الله أكبر', '۞ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ ۞'];
     const remembranceBar = document.createElement('div');
     remembranceBar.id = 'remembranceBar';
     remembranceBar.className = 'mycar-remembrance-bar';
@@ -1735,7 +1743,8 @@ backupJsonBtn.addEventListener('click', () => {
     window.setInterval(() => {
       remembranceIndex = (remembranceIndex + 1) % remembrancePhrases.length;
       remembranceBar.textContent = remembrancePhrases[remembranceIndex];
-    }, 5000);
+      remembranceBar.classList.toggle('verse', remembranceIndex === remembrancePhrases.length - 1);
+    }, 3000);
     let gpsWatch = null;
     let speedAlarmActive = false;
     let speedAlarmTimer = null;
