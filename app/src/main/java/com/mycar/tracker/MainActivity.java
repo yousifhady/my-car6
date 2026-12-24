@@ -17,6 +17,9 @@ import android.content.pm.PackageManager;
 import android.app.DownloadManager;
 import android.os.Environment;
 import android.widget.Toast;
+import android.os.Build;
+import android.Manifest;
+import android.content.SharedPreferences;
 
 public class MainActivity extends FragmentActivity {
     private WebView webView;
@@ -76,11 +79,51 @@ public class MainActivity extends FragmentActivity {
                 } catch (Exception e) { Toast.makeText(MainActivity.this, "لا يوجد تطبيق مناسب لفتح هذا المستند", Toast.LENGTH_LONG).show(); }
             });
         }
+        @JavascriptInterface public void startSpeedMonitoring(int limitKmh) {
+            runOnUiThread(() -> {
+                int safeLimit = Math.max(10, Math.min(200, limitKmh));
+                SharedPreferences prefs = getSharedPreferences(SpeedMonitorService.PREFS_NAME, MODE_PRIVATE);
+                prefs.edit().putInt(SpeedMonitorService.KEY_LIMIT, safeLimit).apply();
+                Intent serviceIntent = new Intent(MainActivity.this, SpeedMonitorService.class);
+                serviceIntent.setAction(SpeedMonitorService.ACTION_START);
+                serviceIntent.putExtra(SpeedMonitorService.EXTRA_LIMIT, safeLimit);
+                try {
+                    ContextCompat.startForegroundService(MainActivity.this, serviceIntent);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "تعذر بدء مراقبة السرعة في الخلفية: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+                requestNotificationPermissionIfNeeded();
+            });
+        }
+
+        @JavascriptInterface public void updateSpeedLimit(int limitKmh) {
+            int safeLimit = Math.max(10, Math.min(200, limitKmh));
+            getSharedPreferences(SpeedMonitorService.PREFS_NAME, MODE_PRIVATE)
+                .edit().putInt(SpeedMonitorService.KEY_LIMIT, safeLimit).apply();
+            Intent serviceIntent = new Intent(MainActivity.this, SpeedMonitorService.class);
+            serviceIntent.setAction(SpeedMonitorService.ACTION_UPDATE_LIMIT);
+            serviceIntent.putExtra(SpeedMonitorService.EXTRA_LIMIT, safeLimit);
+            try { startService(serviceIntent); } catch (Exception ignored) {}
+        }
+
+        @JavascriptInterface public void stopSpeedMonitoring() {
+            Intent serviceIntent = new Intent(MainActivity.this, SpeedMonitorService.class);
+            serviceIntent.setAction(SpeedMonitorService.ACTION_STOP);
+            try { startService(serviceIntent); } catch (Exception ignored) {}
+        }
+
         @JavascriptInterface public void keepScreenOn(boolean enabled) {
             runOnUiThread(() -> {
                 if (enabled) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             });
+        }
+    }
+
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 4105);
         }
     }
 
@@ -149,6 +192,7 @@ public class MainActivity extends FragmentActivity {
     @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults) {
         super.onRequestPermissionsResult(requestCode,permissions,grantResults);
         if(requestCode==4102 && pendingGeoCallback!=null) { boolean granted=false; for(int r:grantResults) if(r==PackageManager.PERMISSION_GRANTED) granted=true; pendingGeoCallback.invoke(pendingGeoOrigin,granted,false); pendingGeoCallback=null; pendingGeoOrigin=null; }
+        // 4105 is the Android 13+ notification permission request for the ongoing GPS notification.
     }
     @Override protected void onSaveInstanceState(Bundle outState){super.onSaveInstanceState(outState);if(webView!=null)webView.saveState(outState);}
     @Override public void onBackPressed(){if(webView!=null&&webView.canGoBack())webView.goBack();else super.onBackPressed();}
