@@ -1746,6 +1746,7 @@ backupJsonBtn.addEventListener('click', () => {
       remembranceBar.classList.toggle('verse', remembranceIndex === remembrancePhrases.length - 1);
     }, 3000);
     let gpsWatch = null;
+    let nativeSpeedServiceStarted = false;
     let speedAlarmActive = false;
     let speedAlarmTimer = null;
     let speedAudioContext = null;
@@ -1768,6 +1769,7 @@ backupJsonBtn.addEventListener('click', () => {
       speedLimitStatus.textContent = 'تم حفظ حد التنبيه: ' + value + ' كم/س';
       speedLimitStatus.style.color = '#22c55e';
       if (speedAlarmActive) stopSpeedAlarm();
+      if (window.MyCarNative && MyCarNative.updateSpeedLimit) MyCarNative.updateSpeedLimit(value);
     });
     function speedBeep(){
       try {
@@ -1827,11 +1829,15 @@ backupJsonBtn.addEventListener('click', () => {
     document.getElementById('gpsStart').addEventListener('click', () => {
       if (!navigator.geolocation) { gpsStatus.textContent = 'خدمة تحديد الموقع غير مدعومة.'; return; }
       gpsStatus.textContent = 'جارٍ تحديد الموقع...';
-      if(window.MyCarNative) MyCarNative.keepScreenOn(true);
+      nativeSpeedServiceStarted = false;
       if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch);
       // Initialize/resume audio from the user's tap (required by iOS Safari).
       try { const AC=window.AudioContext||window.webkitAudioContext; if(AC){ speedAudioContext=speedAudioContext||new AC(); if(speedAudioContext.state==='suspended') speedAudioContext.resume(); } } catch(e){}
       gpsWatch = navigator.geolocation.watchPosition(pos => {
+        if (!nativeSpeedServiceStarted && window.MyCarNative && MyCarNative.startSpeedMonitoring) {
+          MyCarNative.startSpeedMonitoring(SPEED_LIMIT_KMH);
+          nativeSpeedServiceStarted = true;
+        }
         const speed = pos.coords.speed;
         const accuracy = Number(pos.coords.accuracy || 9999);
         const speedKmh = speed == null ? null : Math.max(0, speed * 3.6);
@@ -1849,9 +1855,9 @@ backupJsonBtn.addEventListener('click', () => {
           speedEl.style.color='#e3c477'; stopSpeedAlarm();
           gpsStatus.textContent='GPS يعمل — حد التنبيه '+SPEED_LIMIT_KMH+' كم/س — دقة '+Math.round(accuracy)+' متر';
         }
-      }, err => { stopSpeedAlarm(); gpsStatus.textContent = 'تعذر تحديد الموقع: ' + err.message; }, {enableHighAccuracy:true, maximumAge:1000, timeout:15000});
+      }, err => { stopSpeedAlarm(); if (window.MyCarNative && MyCarNative.stopSpeedMonitoring) MyCarNative.stopSpeedMonitoring(); nativeSpeedServiceStarted = false; gpsStatus.textContent = 'تعذر تحديد الموقع: ' + err.message; }, {enableHighAccuracy:true, maximumAge:1000, timeout:15000});
     });
-    document.getElementById('gpsStop').addEventListener('click', () => { if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch=null; stopSpeedAlarm(); document.getElementById('gpsSpeed').style.color='#e3c477'; if(window.MyCarNative) MyCarNative.keepScreenOn(false); gpsStatus.textContent='تم إيقاف GPS'; });
+    document.getElementById('gpsStop').addEventListener('click', () => { if(gpsWatch!==null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch=null; stopSpeedAlarm(); document.getElementById('gpsSpeed').style.color='#e3c477'; if(window.MyCarNative && MyCarNative.stopSpeedMonitoring) MyCarNative.stopSpeedMonitoring(); nativeSpeedServiceStarted=false; gpsStatus.textContent='تم إيقاف GPS'; });
     document.getElementById('openNavigation').addEventListener('click', () => {
       const dest=document.getElementById('destinationInput').value.trim(); if(!dest){showToast('اكتب وجهتك أولاً');return;}
       if(window.MyCarNative) MyCarNative.keepScreenOn(true);
